@@ -57,3 +57,12 @@ export const euro = (n: number) =>
 
 /** The taster price, e.g. "€490". */
 export const tasterFrom = (ladder: Ladder) => euro(ladder.sniff.price);
+
+// 1:1 initiation (approved 4 December 2026, content/1-1-page-copy.md). Used by the 1:1 page.
+// The 1:1 ladder above is still what What's possible here and the homepage show until they are updated.
+export const initiation = {
+  firstSession: { hours: 3, lisbon: 390, yourCity: 390 },
+  initiation: { hours: 30, lisbon: 3600, yourCity: 4900 },
+  creditDays: 14,
+  instalments: 6,
+};

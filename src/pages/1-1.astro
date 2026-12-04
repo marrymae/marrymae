@@ -1,12 +1,334 @@
 ---
 // LEGAL REVIEW: hands-on offer page. Final wording is checked by a lawyer before launch.
+// Copy: content/1-1-page-copy.md, word for word. Prices come from src/data/packages.ts (initiation).
 import Layout from '../layouts/Layout.astro';
-import PageHero from '../components/PageHero.astro';
-import CopyToCome from '../components/CopyToCome.astro';
-import { oneToOne, tasterFrom } from '../data/packages';
+import BleedPhoto from '../components/BleedPhoto.astro';
+import Accordion from '../components/Accordion.astro';
+import { url } from '../lib/url';
+import { initiation as ini, euro } from '../data/packages';
+
+const groups = [
+  {
+    title: "You're hungry",
+    items: [
+      "You know there's more and you're done waiting for it to find you.",
+      'You want your heart and your sex in the same room, at the same time.',
+      "You want sex that's creative, playful and alive, not the same three moves on repeat.",
+      'You want to find out how much pleasure your body can actually hold.',
+      "You're hungry for range: power and surrender, the fantasies you've never said out loud, slow and tantric practices finally lived instead of read about.",
+    ],
+  },
+  {
+    title: "You're starting out or starting again",
+    items: [
+      "You have little or no experience, at any age, or you're coming back to touch after years without it.",
+      "You don't know what you like, how to touch or how to ask, and you're tired of guessing in the dark.",
+      "You're a woman drawn to women and you want your first time slow, real and held.",
+      'You want to explore softness and receiving.',
+    ],
+  },
+  {
+    title: 'You get in your own way',
+    items: [
+      'You leave yourself during sex: rushing, performing, faking, freezing, disappearing into your head.',
+      'Your arousal has a mind of its own: too fast, too slow, never when you want it.',
+      'You want to be seen, without hiding a single part of you.',
+    ],
+  },
+  {
+    title: "You're at a threshold",
+    items: [
+      "You're finding your way back into your body after birth, illness or menopause, and you want it to feel like yours again.",
+      "You're between chapters (before or after a relationship, a life change) and you want to cross on purpose.",
+    ],
+  },
+];
+
+const stages = [
+  {
+    name: 'Arriving', sessions: 'sessions 1 and 2', line: 'The foundations.',
+    text: "We start clothed and talking, maybe over tea. This is where we get really curious about your imprint, the unique way your eroticism is wired. I listen to your erotic story and together we figure out the scripts you've been running, the ones you chose and the ones you never noticed you were following. We set the agreements: yes, no, wait, stop and a pause signal you'll use without thinking. You learn how your arousal actually works: what speeds it up, what brakes it, where your nervous system goes when it's too much. You practise being seen, describing your own body out loud while I witness. And I introduce the somatic tools (breath, sound, movement) that begin to expand your pleasure body. At the end, either of us can still say no. That's the point.",
+  },
+  {
+    name: 'Receiving', sessions: 'sessions 3 and 4', line: 'Learning to let it in.',
+    text: "An opening rite marks the threshold. Then I touch you. It starts clothed and simple and opens gradually as your yes grows, towards the whole body and, when it's aligned, genital touch. Your only job is to receive. No giving back, no performing pleasure, no checking on me. Here you learn to be with your arousal, whatever your pattern with it: rushing, holding back, chasing it or leaving the moment it builds. And we expand your capacity for pleasure further than you thought it went. You learn to feel yes, no and maybe in real time and say them out loud, until you can ask for exactly what you want. (Most people find this the hardest part. Most people also find it life-changing.)",
+  },
+  {
+    name: 'Giving', sessions: 'sessions 5 and 6', line: 'Learning to touch, with honest feedback.',
+    text: 'Now you touch me, and you get what most lovers never get: honest feedback, in real time. "Slower." "There." "Too much." Plus everything you can read without words: breath, sound, softening. You learn touch that listens instead of a technique you perform. You learn the difference between touching to please and touching because you\'re hungry for it. And I\'ll say no on purpose, so a no becomes information instead of a wound.',
+  },
+  {
+    name: 'Together', sessions: 'sessions 7 and 8', line: 'Staying present inside shared arousal.',
+    text: "Arousal moving between us, with eyes, breath and heart staying open. The practice is noticing when you leave (into your head, into fantasy, into performing) and coming back while the heat stays. Arousal as a wave, not a race. Soft and ferocious, slow and fast, playful and serious. Sexual contact can be part of this stage when it's aligned for both of us. It's never the goal and never the measure. There's no finish line.",
+  },
+  {
+    name: 'The open session', sessions: 'session 9', line: 'Wherever you need to go.', open: true,
+    text: 'Back to Receiving, deeper into Together or somewhere neither of us planned.',
+  },
+  {
+    name: 'Closing', sessions: 'session 10', line: 'The return.',
+    text: "A real ending. We look back at the whole path and return to the intention you brought on day one. A closing ritual ends what was between us: thanks, goodbye and something symbolic to seal it. You leave with what you'll practise and how you'll carry it into your own life and relationships. This part matters as much as all the others.",
+  },
+];
+
+const agreements = [
+  'Everything is agreed in writing before we begin, and we check in again at the start of every session. What was a yes last week can be a no today.',
+  'Nothing new without a yes. Before anything new, I tell you what it is, and you say yes, no or not yet.',
+  "My yes and no count too. You'll hear me use them. That's part of what you learn.",
+  'Each stage opens only when we\'re both ready, never because it was booked.',
+  'Going back is always allowed.',
+  'A call after every session, online. Integration while it\'s still fresh: what moved, what got stirred, what to notice before next time. And anything that comes up between us gets spoken, not carried, so our connection stays clean.',
+  'A small practice between sessions that grows out of what happened in the room.',
+  'Health first: testing, safer sex and contraception agreed before any genital touch.',
+  'We both arrive sober.',
+  "Feelings are welcome. Attraction, longing, even falling a little: we speak about it in the room, as part of the learning, and don't act on it outside.",
+  'Confidential, always. We agree up front how we contact each other.',
+  'Either of us can end the journey at any time.',
+  "The ending is known from day one. No contact outside the work, during or after. That's what makes it safe to go all the way in.",
+];
+
+const questions = [
+  { q: '"Is this therapy?"', a: "No. I'm trained as a therapist and I bring that skill into the room, but this is education through the body. If something needs a therapist, I'll tell you honestly and help you find one." },
+  { q: '"Will we have sex?"', a: "Maybe, maybe not. Sexual contact can be part of Together when it's aligned for both of us. It's never promised, never expected and never how we measure the work." },
+  // LEGAL REVIEW: the lawyer checks this answer before launch.
+  { q: '"Is this sex work?"', a: "No. You're not paying for sex and you're not paying for my pleasure or yours. You're paying for an education: skills, consent and safety, learned through the body. No specific sexual act is ever promised or guaranteed, and nothing is bought. What's possible opens only when we're both ready and some of it may never open at all. The work is complete either way." },
+  { q: '"What if I want to stop?"', a: "You stop. In a moment, in a stage or in the whole journey. That's part of the agreements." },
+  { q: '"Do I have to get naked?"', a: "No. We start clothed and stay that way as long as you need. Clothes come off only as your yes grows, and some people do the whole initiation partly dressed. It's still deeply intimate work." },
+  { q: '"What if I don\'t get aroused? Or get aroused too fast?"', a: "Both are welcome. Neither is a problem to fix in the moment. It's exactly what we work with. Your arousal doesn't have to perform here." },
+  { q: '"I come with a specific theme. Is this a fixed structure or can I bring my own?"', a: 'Bring it. The five stages are the frame, but what happens inside them is shaped around you. Your intake, your themes and what comes up along the way lead. Your theme runs through every stage, and the open session goes wherever you need it most.' },
+  { q: '"I\'m already experienced. Can I go straight to the deep end?"', a: "Not straight away. The deep end opens after the initiation, because the ground is what makes going far both safe and worth it. If you're experienced, the initiation meets you where you are: we move faster through what you already know and go further where it counts. Many people who think they're ready for the deep end still find their real edge in the initiation first." },
+  { q: '"I have pain, vaginismus, erectile difficulties or trauma. Can I come?"', a: "You're welcome to ask. Some of this needs a doctor, physio or therapist first or alongside, and I'll say so honestly and help you find who. We decide together whether this work fits." },
+  { q: '"I\'m in a relationship. Can I come alone?"', a: 'You can. Many people do this work for themselves and bring it home. I trust you to navigate this with integrity in your relationship.' },
+  { q: '"Who do you work with?"', a: 'People of all genders, of every orientation, age and experience level. All humans, 21 and over.' },
+  { q: '"What if I fall for you?"', a: "It happens, and it's welcome to be felt and spoken. It's also why the ending is clear from day one, and why Closing is a real goodbye." },
+  { q: '"Is it confidential?"', a: 'Completely.' },
+];
 ---
 
-<Layout title="1:1" ground="blood" current="1-1" legalReview>
-  <PageHero slot="hero" label={`1:1 · taster from ${tasterFrom(oneToOne)}`} headline="Work with me <em>1:1</em>" photo={{ caption: 'photo: one body in slow light, shoulder or back', alt: 'One body in slow light seen from the back', tone: 'flesh' }} />
-  <CopyToCome />
+<Layout title="1:1" ground="ink" current="1-1" legalReview>
+  <!-- 1 · Hero: full-bleed photo behind the menu and the text -->
+  <BleedPhoto slot="hero" caption="photo: one body in slow light, shoulder or back" alt="One body in slow light seen from the back" />
+  <div class="hero hero--page hero--solo hero--over" slot="hero">
+    <div class="hero__text">
+      <span class="label hero__label" data-type>1:1 · lisbon, london, berlin, paris</span>
+      <h1 class="display-l" data-split>An initiation, <em>through the body.</em></h1>
+      <p class="body-l hero__intro" data-reveal>Nobody ever read their way into great sex. I'm your practice partner, and my body is part of the teaching as much as yours.</p>
+      <div class="btn-pair" data-reveal>
+        <a class="btn btn--solid" href={url('start')} data-magnetic>Book a call →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 · What this is -->
+  <section class="on-paper section--quiet" aria-labelledby="what-title">
+    <div class="container split split--sticky">
+      <div class="stack">
+        <span class="label" data-type>what this is</span>
+        <h2 id="what-title" class="display-m" data-split>Taught <em>by touch.</em></h2>
+      </div>
+      <div class="prose" data-stagger>
+        <p>Most of what we know about sex we learned alone, in the dark or from people who were guessing too. Then we expect to be good at it. Talking about it helps, but there's a limit to what talking can teach. You can't learn to stay present inside the experience of intimacy by describing it. You learn it by being there, with someone who knows the way.</p>
+        <p>So this is practice, in real time. I give you structure for moving from your head to meeting your pleasure body, and for getting creative with it. For moving past whatever has kept you from being the lover you could be, for yourself and for others. For sensual and, when it's aligned, sexual touch. And I give you space for what can't be planned, because that's often where the real learning happens.</p>
+        <p>You're not watching me teach. You're doing it with me. It's hands-on, on your body and mine. My body gives you honest feedback in the moment. Yours learns.</p>
+        <p>Session by session, something shifts. You get more relaxed in your skin. More open to what you feel. More at ease with being close, physically and emotionally. You leave knowing more, able to do more and comfortable in places that used to make you freeze, rush or disappear.</p>
+        <p>An initiation is complete when you've come back, not when you've gone furthest. You leave with a body that has heart and sex connected and knows things it didn't know before. And you take that home into your own life and your own bed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · The current -->
+  <section class="on-flesh section--quiet" aria-labelledby="current-title">
+    <div class="container split">
+      <div class="stack">
+        <span class="label" data-type>the current</span>
+        <h2 id="current-title" class="display-m" data-split>How you are in bed is how you are <em>in life.</em></h2>
+      </div>
+      <div class="prose" data-stagger>
+        <p>I see it in myself and I see it in everyone I've worked with. When the erotic wakes up, it doesn't stay between the sheets. It shows up in how you walk into a room. How you nourish your body. How you dress, how you flirt, how you hold someone's gaze. How you say yes and how you say no. How you relate to power. How turned on you feel. How alive you feel each day. How you let your multitudes exist.</p>
+        <p>That's what I'm really after. Not a few good nights but a life force, switched back on. Ravenous, unruly, delicious and entirely yours.</p>
+        <p>(Full disclosure: I'm turned on most days. By light on skin, by a good conversation, by the feel of my own body moving through the city. It's not a mood. It's a way of living.)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Come to me if -->
+  <section class="on-ink section--quiet" aria-labelledby="if-title">
+    <div class="container">
+      <div class="stack">
+        <span class="label hero__label" data-type>come to me if</span>
+        <h2 id="if-title" class="display-m" data-split>You sense there's <em>more.</em></h2>
+      </div>
+      <div class="groups" data-stagger>
+        {groups.map((g) => (
+          <div class="group">
+            <h3 class="display-s group__title">{g.title}</h3>
+            <ul class="group__items">
+              {g.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Why I work this way -->
+  <section class="on-blood section--quiet" aria-labelledby="why-title">
+    <div class="container split split--sticky">
+      <div class="stack">
+        <span class="label" data-type>why</span>
+        <h2 id="why-title" class="display-m" data-split>Some things can only be learned <em>with someone.</em></h2>
+      </div>
+      <div class="prose" data-stagger>
+        <p>For years I worked as a relationship and sex therapist. It was valuable work and it was limited. We talked about all things intimacy, pleasure and sex, then people went home and tried to live it alone (and sometimes failed miserably). Talking can only take you so far.</p>
+        <p>At the same time I was creating erotic ritual spaces for groups. There I witnessed again and again that the best way to learn is often through the experience itself.</p>
+        <p>I spent many hundreds of hours in other people's temples, on the mats alongside everyone else. That's where I noticed something which fundamentally shaped this line of work. When people practised with someone who knew how to hold space, how to touch, how to stay present and how to deepen the experience, the whole quality of it changed. That quality is what made those moments so powerful. People went deeper and they went safer, and what they found often stayed with them.</p>
+        <p>I noticed it in my own love life too. Again and again I was the one opening doors for people. Showing them slow. Showing them what their body could feel like. Showing them what's possible when you expand your sexual script. Showing them how to co-create the best sex of their lives. To toot my own horn, I regularly heard "I've never experienced anything like this before." I was initiating people long before I had a word for it.</p>
+        <p>So I brought together what I know as a therapist, a sex educator and an erotic ritualist and this is what came out of it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · A lineage -->
+  <section class="on-ink section--quiet" aria-labelledby="lineage-title">
+    <div class="container split">
+      <div class="stack">
+        <span class="label hero__label" data-type>a lineage</span>
+        <h2 id="lineage-title" class="display-m" data-split>I didn't invent this. I'm <em>continuing it.</em></h2>
+      </div>
+      <div class="prose" data-stagger>
+        <p>People have always been initiated into the erotic by someone who knew the way.</p>
+        <p>In tantric traditions, practice was passed from body to body, not from a book. Since the 1970s, sex therapy clinics have worked with trained partners who teach through their own bodies. Sexological bodywork has taught hands-on for decades.</p>
+        <p>I borrow the structure and the ethics of all of it: the slowness, the stages that only open when we're both ready, the agreements, the ending known from day one. And I bring what's mine: the ritual. Every initiation has a threshold, a crossing and a return. Here we mark each one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · The path -->
+  <section class="on-paper section--quiet" aria-labelledby="path-title">
+    <div class="container">
+      <div class="stack">
+        <span class="label" data-type>the path</span>
+        <h2 id="path-title" class="display-m path-title" data-split>Five stages. Each one opens <em>when we're both ready.</em></h2>
+      </div>
+      <ol class="path" data-stagger>
+        {stages.map((s) => (
+          <li class:list={['stage', { 'stage--open': s.open }]}>
+            <div class="stage__head">
+              <h3 class="display-m stage__name">{s.name}</h3>
+              <span class="label stage__sessions">{s.sessions}</span>
+              <p class="stage__line">{s.line}</p>
+            </div>
+            <p class="stage__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8 · How it holds you -->
+  <section class="on-ink section--quiet" aria-labelledby="container-title">
+    <div class="container">
+      <div class="split">
+        <div class="stack">
+          <span class="label hero__label" data-type>the container</span>
+          <h2 id="container-title" class="display-m" data-split>Strong agreements. <em>Real freedom.</em></h2>
+        </div>
+        <p class="body-l lead-text" data-reveal>The deeper we go, the stronger the container needs to be. That's what lets you let go.</p>
+      </div>
+      <ul class="agreements" data-stagger>
+        {agreements.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9 · Two rhythms -->
+  <section class="on-paper section--quiet" aria-labelledby="rhythm-title">
+    <div class="container">
+      <div class="stack">
+        <span class="label" data-type>rhythm</span>
+        <h2 id="rhythm-title" class="display-m" data-split>Slowly over ten weeks, or four days, <em>all in.</em></h2>
+      </div>
+      <div class="columns rhythms" data-stagger>
+        <div class="column">
+          <p><strong>Spaced, in Lisbon:</strong> ten sessions of three hours, about once a week, each followed by a call. All ten dates are set when you book, so you know your Closing from day one. Time to let each stage settle.</p>
+        </div>
+        <div class="column">
+          <p><strong>Intensive, in Lisbon, London, Berlin or Paris:</strong> an online start, then four days in person, about six hours a day with proper breaks and a shared meal, then a call a week or two after. Deep and fast. (Not everyone reaches Together in four days, and that's fine.)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · Prices -->
+  <section class="on-blood section--quiet" id="prices" aria-labelledby="prices-title">
+    <div class="container">
+      <div class="stack">
+        <span class="label" data-type>investment</span>
+        <h2 id="prices-title" class="display-m" data-split>One price. <em>Everything included.</em></h2>
+      </div>
+      <div class="pricegrid" role="table" aria-label="Prices" data-reveal>
+        <div class="pricegrid__row pricegrid__row--head" role="row">
+          <span role="columnheader" class="pricegrid__name"></span>
+          <span role="columnheader" class="pricegrid__col">In Lisbon</span>
+          <span role="columnheader" class="pricegrid__col">In your city</span>
+        </div>
+        <div class="pricegrid__row" role="row">
+          <span role="rowheader" class="pricegrid__name display-s">First session ({ini.firstSession.hours} hours)</span>
+          <span role="cell" class="pricegrid__cell"><span class="price">{euro(ini.firstSession.lisbon)}</span></span>
+          <span role="cell" class="pricegrid__cell"><span class="price">{euro(ini.firstSession.yourCity)}</span><span class="body-s">(online start)</span></span>
+        </div>
+        <div class="pricegrid__row" role="row">
+          <span role="rowheader" class="pricegrid__name display-s">The initiation ({ini.initiation.hours} hours)</span>
+          <span role="cell" class="pricegrid__cell"><span class="price">{euro(ini.initiation.lisbon)}</span></span>
+          <span role="cell" class="pricegrid__cell"><span class="price">{euro(ini.initiation.yourCity)}</span></span>
+        </div>
+      </div>
+      <ul class="price-notes" data-stagger>
+        <li>Prices include everything: the room, my travel when I come to you, every call.</li>
+        <li>The first session is credited in full if you continue within {ini.creditDays} days.</li>
+        <li>The initiation includes the online library.</li>
+        <li>Pay in full, or in up to six instalments at no extra cost.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 · The deep end -->
+  <section class="on-ink section--quiet" aria-labelledby="deep-title">
+    <div class="container split">
+      <div class="stack">
+        <span class="label hero__label" data-type>after the initiation</span>
+        <h2 id="deep-title" class="display-m" data-split>Then there's <em>the deep end.</em></h2>
+      </div>
+      <div class="prose" data-stagger>
+        <p>For those who've closed the initiation and still feel there's more. Two paths: Power and the Feral and Ritual and the Mystery.</p>
+        <p><a class="link-arrow" href={url('whats-possible-here#deep-end')}>What's possible here</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · How we begin -->
+  <section class="on-paper section--quiet" aria-labelledby="begin-title">
+    <div class="container">
+      <div class="stack">
+        <span class="label" data-type>begin</span>
+        <h2 id="begin-title" class="display-m path-title" data-split>First a call. Then a session that <em>already changes something.</em></h2>
+      </div>
+      <ol class="begin" data-stagger>
+        <li><span class="label">01</span><p><strong>The intake form.</strong> A big questionnaire that gets to know you properly: your story, your body, your desires, what you're coming with. It lets me tailor everything to you from the very first session.</p></li>
+        <li><span class="label">02</span><p>A short call to feel whether this is for you.</p></li>
+        <li><span class="label">03</span><p><strong>The first session (three hours).</strong> This isn't a meet-and-greet. Shaped around what you brought in your intake, we go into your erotic story and start mapping your imprint: the scripts you've been running, what turns you on, what shuts you down and why. You learn how your arousal actually works and get your first somatic tools to expand your pleasure body. You leave with a clearer picture of yourself as a lover than most people ever get, and a practice to take home. We also set the agreements and both feel whether we want to go on.</p></li>
+        <li><span class="label">04</span><p>If we both say yes, we book the rest, and the session is credited in full. If you stop here, you're already taking a lot with you.</p></li>
+      </ol>
+      <a class="btn btn--solid" href={url('start')} data-reveal data-magnetic>Book a call →</a>
+    </div>
+  </section>
+
+  <!-- 13 · Questions -->
+  <Fragment set:html="<!-- LEGAL REVIEW -->" />
+  <section class="on-paper section--quiet questions" aria-labelledby="questions-title">
+    <div class="container">
+      <h2 id="questions-title" class="visually-hidden">Questions</h2>
+      <Accordion items={questions} />
+    </div>
+  </section>
 </Layout>

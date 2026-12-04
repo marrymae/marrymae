@@ -1,0 +1,29 @@
+---
+// A photo that fills the whole hero behind the menu and the text (black hero).
+// Until the photo exists, the hero stays black with a short mono caption naming the shot.
+// On phones the photo sits below the text instead of behind it.
+import { url } from '../lib/url';
+
+interface Props {
+  alt: string;
+  caption: string;
+  /** Path inside public/, e.g. "photos/1-1-hero.jpg". */
+  src?: string;
+  /** Optional portrait version for phones (under 700px). */
+  phoneSrc?: string;
+  /** Which part of the photo stays in view, as CSS object-position. */
+  position?: string;
+}
+const { alt, caption, src, phoneSrc, position = 'right bottom' } = Astro.props;
+---
+
+<div class="bleed" style={`--bleed-position: ${position}`}>
+  {src ? (
+    <picture>
+      {phoneSrc && <source media="(max-width: 700px)" srcset={url(phoneSrc)} />}
+      <img src={url(src)} alt={alt} fetchpriority="high" decoding="async" />
+    </picture>
+  ) : (
+    <span class="bleed__caption label" role="img" aria-label={alt}>{caption}</span>
+  )}
+</div>
