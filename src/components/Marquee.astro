@@ -1,0 +1,19 @@
+---
+interface Props { lines: { text: string; italic?: string }[]; class?: string; }
+const { lines, class: cls = '' } = Astro.props;
+const render = (l: { text: string; italic?: string }) => {
+  if (!l.italic) return { a: l.text, b: '', c: '' };
+  const i = l.text.lastIndexOf(l.italic);
+  return { a: l.text.slice(0, i), b: l.italic, c: l.text.slice(i + l.italic.length) };
+};
+const set = [...lines, ...lines, ...lines];
+---
+<div class:list={['marquee', cls]} data-marquee aria-label={lines.map((l) => l.text).join(' ')}>
+  <div class="marquee__track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <div style="display:inline-flex">
+        {set.map((l) => { const r = render(l); return <span class="marquee__item">{r.a}{r.b && <em>{r.b}</em>}{r.c}<span class="marquee__dot"></span></span>; })}
+      </div>
+    ))}
+  </div>
+</div>

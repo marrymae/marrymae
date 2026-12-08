@@ -1,0 +1,14 @@
+---
+/** A clearly marked gap where approved copy will go. */
+interface Props { what?: string; class?: string; }
+const { what = '', class: cls = '' } = Astro.props;
+---
+<div class:list={['tocome', cls]} data-reveal>
+  <span class="tocome__tag">[COPY TO COME]</span>
+  {what && <span class="tocome__what">{what}</span>}
+</div>
+<style>
+  .tocome { display: inline-flex; flex-direction: column; gap: 8px; padding: 18px 22px; border: 2px solid currentColor; font-family: var(--mono); font-size: .875rem; letter-spacing: .04em; color: var(--muted); }
+  .tocome__tag { font-weight: 500; color: var(--fg); }
+  .tocome__what { text-transform: lowercase; }
+</style>

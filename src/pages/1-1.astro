@@ -1,0 +1,538 @@
+---
+import Base from '../layouts/Base.astro';
+import Headline from '../components/Headline.astro';
+import Photo from '../components/Photo.astro';
+import Marquee from '../components/Marquee.astro';
+import { photos } from '../lib/photos';
+import { BOOK_CALL } from '../lib/site';
+
+const comeIf = [
+  { title: "You're hungry", items: [
+    "You know there's more and you're done waiting for it to find you.",
+    'You want your heart and your sex in the same room, at the same time.',
+    "You want sex that's creative, playful and alive, not the same three moves on repeat.",
+    'You want to find out how much pleasure your body can actually hold.',
+    "You're hungry for range: power and surrender, the fantasies you've never said out loud, slow and tantric practices finally lived instead of read about.",
+  ]},
+  { title: "You're starting out or starting again", items: [
+    "You have little or no experience, at any age, or you're coming back to touch after years without it.",
+    "You don't know what you like, how to touch or how to ask, and you're tired of guessing in the dark.",
+    "You're a woman drawn to women and you want your first time slow, real and held.",
+    'You want to explore softness and receiving.',
+  ]},
+  { title: 'You get in your own way', items: [
+    'You leave yourself during sex: rushing, performing, faking, freezing, disappearing into your head.',
+    'Your arousal has a mind of its own: too fast, too slow, never when you want it.',
+    'You want to be seen, without hiding a single part of you.',
+  ]},
+  { title: "You're at a threshold", items: [
+    "You're finding your way back into your body after birth, illness or menopause, and you want it to feel like yours again.",
+    "You're between chapters (before or after a relationship, a life change) and you want to cross on purpose.",
+  ]},
+];
+
+const path = [
+  { name: 'Arriving', when: 'sessions 1 and 2', sub: 'The foundations.', body: [
+    "We start clothed and talking, maybe over tea. This is where we get really curious about your imprint, the unique way your eroticism is wired. I listen to your erotic story and together we figure out the scripts you've been running, the ones you chose and the ones you never noticed you were following. We set the agreements: yes, no, wait, stop and a pause signal you'll use without thinking. You learn how your arousal actually works: what speeds it up, what brakes it, where your nervous system goes when it's too much. You practise being seen, describing your own body out loud while I witness. And I introduce the somatic tools (breath, sound, movement) that begin to expand your pleasure body. At the end, either of us can still say no. That's the point.",
+  ]},
+  { name: 'Receiving', when: 'sessions 3 and 4', sub: 'Learning to let it in.', body: [
+    "An opening rite marks the threshold. Then I touch you. It starts clothed and simple and opens gradually as your yes grows, towards the whole body and, when it's aligned, genital touch. Your only job is to receive. No giving back, no performing pleasure, no checking on me. Here you learn to be with your arousal, whatever your pattern with it: rushing, holding back, chasing it or leaving the moment it builds. And we expand your capacity for pleasure further than you thought it went. You learn to feel yes, no and maybe in real time and say them out loud, until you can ask for exactly what you want. (Most people find this the hardest part. Most people also find it life-changing.)",
+  ]},
+  { name: 'Giving', when: 'sessions 5 and 6', sub: 'Learning to touch, with honest feedback.', body: [
+    'Now you touch me, and you get what most lovers never get: honest feedback, in real time. "Slower." "There." "Too much." Plus everything you can read without words: breath, sound, softening. You learn touch that listens instead of a technique you perform. You learn the difference between touching to please and touching because you\'re hungry for it. And I\'ll say no on purpose, so a no becomes information instead of a wound.',
+  ]},
+  { name: 'Together', when: 'sessions 7 and 8', sub: 'Staying present inside shared arousal.', body: [
+    "Arousal moving between us, with eyes, breath and heart staying open. The practice is noticing when you leave (into your head, into fantasy, into performing) and coming back while the heat stays. Arousal as a wave, not a race. Soft and ferocious, slow and fast, playful and serious. Sexual contact can be part of this stage when it's aligned for both of us. It's never the goal and never the measure. There's no finish line.",
+  ]},
+  { name: 'The open session', when: 'session 9', sub: 'Wherever you need to go.', body: [
+    'Back to Receiving, deeper into Together or somewhere neither of us planned.',
+  ]},
+  { name: 'Closing', when: 'session 10', sub: 'The return.', body: [
+    "A real ending. We look back at the whole path and return to the intention you brought on day one. A closing ritual ends what was between us: thanks, goodbye and something symbolic to seal it. You leave with what you'll practise and how you'll carry it into your own life and relationships. This part matters as much as all the others.",
+  ]},
+];
+
+const agreements = [
+  "Everything is agreed in writing before we begin, and we check in again at the start of every session. What was a yes last week can be a no today.",
+  'Nothing new without a yes. Before anything new, I tell you what it is, and you say yes, no or not yet.',
+  "My yes and no count too. You'll hear me use them. That's part of what you learn.",
+  "Each stage opens only when we're both ready, never because it was booked.",
+  'Going back is always allowed.',
+  "A call after every session, online. Integration while it's still fresh: what moved, what got stirred, what to notice before next time. And anything that comes up between us gets spoken, not carried, so our connection stays clean.",
+  'A small practice between sessions that grows out of what happened in the room.',
+  'Health first: testing, safer sex and contraception agreed before any genital touch.',
+  'We both arrive sober.',
+  "Feelings are welcome. Attraction, longing, even falling a little: we speak about it in the room, as part of the learning, and don't act on it outside.",
+  'Confidential, always. We agree up front how we contact each other.',
+  'Either of us can end the journey at any time.',
+  "The ending is known from day one. No contact outside the work, during or after. That's what makes it safe to go all the way in.",
+];
+
+const begin = [
+  { n: '01', t: 'The intake form.', b: "A big questionnaire that gets to know you properly: your story, your body, your desires, what you're coming with. It lets me tailor everything to you from the very first session." },
+  { n: '02', t: '', b: 'A short call to feel whether this is for you.' },
+  { n: '03', t: 'The first session (three hours).', b: "This isn't a meet-and-greet. Shaped around what you brought in your intake, we go into your erotic story and start mapping your imprint: the scripts you've been running, what turns you on, what shuts you down and why. You learn how your arousal actually works and get your first somatic tools to expand your pleasure body. You leave with a clearer picture of yourself as a lover than most people ever get, and a practice to take home. We also set the agreements and both feel whether we want to go on." },
+  { n: '04', t: '', b: "If we both say yes, we book the rest, and the session is credited in full. If you stop here, you're already taking a lot with you." },
+];
+
+const faq: { q: string; a: string; legal?: boolean }[] = [
+  { q: 'Is this therapy?', a: "No. I'm trained as a therapist and I bring that skill into the room, but this is education through the body. If something needs a therapist, I'll tell you honestly and help you find one." },
+  { q: 'Will we have sex?', a: "Maybe, maybe not. Sexual contact can be part of Together when it's aligned for both of us. It's never promised, never expected and never how we measure the work." },
+  { q: 'Is this sex work?', a: "No. You're not paying for sex and you're not paying for my pleasure or yours. You're paying for an education: skills, consent and safety, learned through the body. No specific sexual act is ever promised or guaranteed, and nothing is bought. What's possible opens only when we're both ready and some of it may never open at all. The work is complete either way.", legal: true },
+  { q: 'What if I want to stop?', a: "You stop. In a moment, in a stage or in the whole journey. That's part of the agreements." },
+  { q: 'Do I have to get naked?', a: "No. We start clothed and stay that way as long as you need. Clothes come off only as your yes grows, and some people do the whole initiation partly dressed. It's still deeply intimate work." },
+  { q: "What if I don't get aroused? Or get aroused too fast?", a: "Both are welcome. Neither is a problem to fix in the moment. It's exactly what we work with. Your arousal doesn't have to perform here." },
+  { q: 'I come with a specific theme. Is this a fixed structure or can I bring my own?', a: 'Bring it. The five stages are the frame, but what happens inside them is shaped around you. Your intake, your themes and what comes up along the way lead. Your theme runs through every stage, and the open session goes wherever you need it most.' },
+  { q: "I'm already experienced. Can I go straight to the deep end?", a: "Not straight away. The deep end opens after the initiation, because the ground is what makes going far both safe and worth it. If you're experienced, the initiation meets you where you are: we move faster through what you already know and go further where it counts. Many people who think they're ready for the deep end still find their real edge in the initiation first." },
+  { q: 'I have pain, vaginismus, erectile difficulties or trauma. Can I come?', a: "You're welcome to ask. Some of this needs a doctor, physio or therapist first or alongside, and I'll say so honestly and help you find who. We decide together whether this work fits." },
+  { q: "I'm in a relationship. Can I come alone?", a: 'You can. Many people do this work for themselves and bring it home. I trust you to navigate this with integrity in your relationship.' },
+  { q: 'Who do you work with?', a: 'People of all genders, of every orientation, age and experience level. All humans, 21 and over.' },
+  { q: 'What if I fall for you?', a: "It happens, and it's welcome to be felt and spoken. It's also why the ending is clear from day one, and why Closing is a real goodbye." },
+  { q: 'Is it confidential?', a: 'Completely.' },
+];
+---
+<Base title="1:1 · Marry Mae · An initiation, through the body" description="Nobody ever read their way into great sex. 1:1 erotic education through the body, in Lisbon, London, Berlin and Paris." legalReview>
+  <!-- LEGAL REVIEW: hands-on offer page. FAQ "Is this sex work?" is flagged [Lawyer] in the copy. -->
+
+  <!-- 1 · Hero (black, full-bleed photo) -->
+  <section class="hero on-black" data-hero>
+    <div class="hero__img-hook" data-hero-img><img src={photos.table.src} alt={photos.table.alt} fetchpriority="high" /></div>
+    <div class="wrap hero__inner">
+      <span class="label" data-reveal>1:1 · lisbon, london, berlin, paris</span>
+      <Headline as="h1" size="xl" text="An initiation, through the body." italic="through the body." />
+      <p class="lede" data-reveal>Nobody ever read their way into great sex. I'm your practice partner, and my body is part of the teaching as much as yours.</p>
+      <div class="btn-row" data-reveal><a class="btn" href={BOOK_CALL} data-magnetic>Book a call <span class="arr">→</span></a></div>
+    </div>
+    <span class="hero__scroll mono" aria-hidden="true">scroll</span>
+  </section>
+
+  <div class="on-blood">
+    <Marquee lines={[{ text: 'Make slow hot again.', italic: 'hot again.' }, { text: 'Get real. Stay turned on.', italic: 'Stay turned on.' }]} />
+  </div>
+
+  <!-- 2 · What this is (white) -->
+  <section class="section on-white">
+    <div class="wrap split">
+      <div class="split__head">
+        <div class="sticky">
+          <span class="label" data-reveal>what this is</span>
+          <Headline text="Taught by touch." italic="by touch." size="xl" />
+          <Photo slot={photos.tableCup} ratio="4/5" class="split__photo" />
+        </div>
+      </div>
+      <div class="body-col prose-l">
+        <p data-reveal>Most of what we know about sex we learned alone, in the dark or from people who were guessing too. Then we expect to be good at it. Talking about it helps, but there's a limit to what talking can teach. You can't learn to stay present inside the experience of intimacy by describing it. You learn it by being there, with someone who knows the way.</p>
+        <p data-reveal>So this is practice, in real time. I give you structure for moving from your head to meeting your pleasure body, and for getting creative with it. For moving past whatever has kept you from being the lover you could be, for yourself and for others. For sensual and, when it's aligned, sexual touch. And I give you space for what can't be planned, because that's often where the real learning happens.</p>
+        <p class="big-p" data-scrub>You're not watching me teach. You're doing it with me. It's hands-on, on your body and mine. My body gives you honest feedback in the moment. Yours learns.</p>
+        <p data-reveal>Session by session, something shifts. You get more relaxed in your skin. More open to what you feel. More at ease with being close, physically and emotionally. You leave knowing more, able to do more and comfortable in places that used to make you freeze, rush or disappear.</p>
+        <p data-reveal>An initiation is complete when you've come back, not when you've gone furthest. You leave with a body that has heart and sex connected and knows things it didn't know before. And you take that home into your own life and your own bed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · The current (pink) -->
+  <section class="section on-flesh current">
+    <div class="wrap">
+      <span class="label" data-reveal>the current</span>
+      <Headline text="How you are in bed is how you are in life." italic="in life." size="xxl" class="current__h" />
+      <div class="current__grid">
+        <Photo slot={photos.tableChair} ratio="3/4" class="current__photo" />
+        <div class="body-col prose-l">
+          <p data-reveal>I see it in myself and I see it in everyone I've worked with. When the erotic wakes up, it doesn't stay between the sheets. It shows up in how you walk into a room. How you nourish your body. How you dress, how you flirt, how you hold someone's gaze. How you say yes and how you say no. How you relate to power. How turned on you feel. How alive you feel each day. How you let your multitudes exist.</p>
+          <p class="current__big" data-reveal>That's what I'm really after. Not a few good nights but a life force, switched back on. <span class="serif-i">Ravenous, unruly, delicious and entirely yours.</span></p>
+          <p class="current__aside" data-reveal>(Full disclosure: I'm turned on most days. By light on skin, by a good conversation, by the feel of my own body moving through the city. It's not a mood. It's a way of living.)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Come to me if (black) -->
+  <section class="section on-black">
+    <div class="wrap">
+      <span class="label" data-reveal>come to me if</span>
+      <Headline text="You sense there's more." italic="more." size="xxl" />
+      <div class="idx" data-index>
+        <nav class="idx__nav" aria-label="Who this is for">
+          <ol>
+            {comeIf.map((g, i) => <li><a href={`#if-${i}`} data-index-item class={i === 0 ? 'is-active' : ''}><span class="mono">0{i + 1}</span>{g.title}</a></li>)}
+          </ol>
+          <Photo slot={photos.hands} ratio="4/3" class="idx__photo" />
+        </nav>
+        <div class="idx__panels">
+          {comeIf.map((g, i) => (
+            <div class="idx__panel" id={`if-${i}`} data-index-panel>
+              <h3 class="display d-m">{g.title}</h3>
+              <ul>{g.items.map((it) => <li data-reveal>{it}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Why I work this way (red) -->
+  <section class="section on-blood why">
+    <div class="wrap">
+      <span class="label" data-reveal>why</span>
+      <Headline text="Some things can only be learned with someone." italic="with someone." size="xl" class="why__h" />
+      <div class="why__grid">
+        <div class="body-col">
+          <p data-reveal>For years I worked as a relationship and sex therapist. It was valuable work and it was limited. We talked about all things intimacy, pleasure and sex, then people went home and tried to live it alone (and sometimes failed miserably). Talking can only take you so far.</p>
+          <p data-reveal>At the same time I was creating erotic ritual spaces for groups. There I witnessed again and again that the best way to learn is often through the experience itself.</p>
+          <p data-reveal>I spent many hundreds of hours in other people's temples, on the mats alongside everyone else. That's where I noticed something which fundamentally shaped this line of work. When people practised with someone who knew how to hold space, how to touch, how to stay present and how to deepen the experience, the whole quality of it changed. That quality is what made those moments so powerful. People went deeper and they went safer, and what they found often stayed with them.</p>
+        </div>
+        <div class="body-col">
+          <p data-reveal>I noticed it in my own love life too. Again and again I was the one opening doors for people. Showing them slow. Showing them what their body could feel like. Showing them what's possible when you expand your sexual script. Showing them how to co-create the best sex of their lives. To toot my own horn, I regularly heard <q class="why__q">I've never experienced anything like this before.</q> I was initiating people long before I had a word for it.</p>
+          <p data-reveal>So I brought together what I know as a therapist, a sex educator and an erotic ritualist and this is what came out of it.</p>
+          <Photo slot={photos.marry} ratio="4/5" class="why__photo" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · A lineage (black) -->
+  <section class="section on-black lineage">
+    <div class="wrap">
+      <span class="label" data-reveal>a lineage</span>
+      <Headline text="I didn't invent this. I'm continuing it." italic="continuing it." size="xl" />
+      <div class="lineage__grid">
+        <p class="lineage__lead" data-scrub>People have always been initiated into the erotic by someone who knew the way.</p>
+        <div class="body-col">
+          <p data-reveal>In tantric traditions, practice was passed from body to body, not from a book. Since the 1970s, sex therapy clinics have worked with trained partners who teach through their own bodies. Sexological bodywork has taught hands-on for decades.</p>
+          <p data-reveal>I borrow the structure and the ethics of all of it: the slowness, the stages that only open when we're both ready, the agreements, the ending known from day one. And I bring what's mine: the ritual. Every initiation has a threshold, a crossing and a return. Here we mark each one.</p>
+        </div>
+      </div>
+      <ol class="rite" aria-label="Every initiation has">
+        <li data-reveal><span class="mono">i</span><span class="display">a threshold</span></li>
+        <li data-reveal><span class="mono">ii</span><span class="display">a <em>crossing</em></span></li>
+        <li data-reveal><span class="mono">iii</span><span class="display">and a return</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7 · The path (white) -->
+  <section class="on-white hpath" data-hpath aria-labelledby="path-h">
+    <div class="hpath__track" data-hpath-track>
+      <div class="hpath__intro">
+        <span class="label">the path</span>
+        <Headline id="path-h" text="Five stages. Each one opens when we're both ready." italic="when we're both ready." size="l" />
+        <p class="mono hpath__hint" aria-hidden="true">keep scrolling →</p>
+      </div>
+      {path.map((s, i) => (
+        <article class="stage" data-hpath-step>
+          <div class="stage__num display" data-hpath-in aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+          <p class="label label--plain" data-hpath-in>{s.when}</p>
+          <h3 class="display d-m" data-hpath-in>{s.name}<span class="stage__sub"> · <em>{s.sub}</em></span></h3>
+          {s.body.map((b) => <p class="stage__body" data-hpath-in>{b}</p>)}
+        </article>
+      ))}
+    </div>
+    <div class="hpath__ui wrap" aria-hidden="true">
+      <div class="hpath__dots">{path.map((s, i) => <span data-hpath-dot class={i === 0 ? 'is-active' : ''}>{s.name}</span>)}</div>
+      <div class="hpath__bar"><span data-hpath-bar></span></div>
+    </div>
+  </section>
+
+  <!-- 8 · How it holds you (black) -->
+  <section class="section on-black">
+    <div class="wrap container-grid">
+      <div class="sticky-col">
+        <div class="sticky">
+          <span class="label" data-reveal>the container</span>
+          <Headline text="Strong agreements. Real freedom." italic="Real freedom." size="xl" />
+          <p class="lede" data-reveal style="margin-top:28px">The deeper we go, the stronger the container needs to be. That's what lets you let go.</p>
+        </div>
+      </div>
+      <ol class="agree" data-agree>
+        {agreements.map((a, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><p>{a}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 9 · Two rhythms (white) -->
+  <section class="section on-white">
+    <div class="wrap">
+      <span class="label" data-reveal>rhythm</span>
+      <Headline text="Slowly over ten weeks, or four days, all in." italic="all in." size="xl" />
+      <div class="rhythm">
+        <article class="rhythm__card r-white" data-reveal>
+          <p class="label label--plain">spaced · lisbon</p>
+          <p class="rhythm__fig display">10 <em>×</em> 3h</p>
+          <h3 class="display d-m">Spaced</h3>
+          <p>Spaced, in Lisbon: ten sessions of three hours, about once a week, each followed by a call. All ten dates are set when you book, so you know your Closing from day one. Time to let each stage settle.</p>
+        </article>
+        <article class="rhythm__card r-black on-black" data-reveal>
+          <p class="label label--plain">intensive · lisbon, london, berlin, paris</p>
+          <p class="rhythm__fig display">4 <em>days</em></p>
+          <h3 class="display d-m">Intensive</h3>
+          <p>Intensive, in Lisbon, London, Berlin or Paris: an online start, then four days in person, about six hours a day with proper breaks and a shared meal, then a call a week or two after. Deep and fast. (Not everyone reaches Together in four days, and that's fine.)</p>
+        </article>
+      </div>
+      <div class="photo-pair">
+        <Photo slot={photos.room} ratio="16/10" />
+        <Photo slot={photos.city} ratio="16/10" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · Prices (red) -->
+  <section class="section on-blood prices" data-prices data-active="lisbon" id="prices">
+    <div class="wrap">
+      <span class="label" data-reveal>investment</span>
+      <Headline text="One price. Everything included." italic="Everything included." size="xl" />
+      <div class="city-switch" role="group" aria-label="Choose a city" data-reveal>
+        <button type="button" data-city="lisbon" aria-pressed="true">Lisbon</button>
+        <button type="button" data-city="away" aria-pressed="false">Berlin, London or Paris</button>
+      </div>
+      <div class="price-grid">
+        <article class="price price--first" data-reveal>
+          <p class="label label--plain">first session · 3 hours</p>
+          <p class="price__fig display">€<span data-price data-lisbon="390" data-away="390">390</span></p>
+          <p class="price__note" data-city-note="lisbon">in Lisbon</p>
+          <p class="price__note" data-city-note="away" hidden>in Berlin, London or Paris (online start)</p>
+        </article>
+        <article class="price price--main on-white" data-reveal>
+          <p class="label label--plain">the initiation · 30 hours</p>
+          <p class="price__fig display">€<span data-price data-lisbon="3600" data-away="4900">3,600</span></p>
+          <p class="price__note" data-city-note="lisbon">in Lisbon</p>
+          <p class="price__note" data-city-note="away" hidden>in Berlin, London or Paris</p>
+        </article>
+      </div>
+      <p class="sr-only">First session (3 hours): €390 in Lisbon · €390 in Berlin, London or Paris (online start). The initiation (30 hours): €3,600 in Lisbon · €4,900 in Berlin, London or Paris.</p>
+      <ul class="price-list">
+        <li data-reveal>Prices include everything: the room, my travel when I come to you, every call.</li>
+        <li data-reveal>The first session is credited in full if you continue within 14 days.</li>
+        <li data-reveal>The initiation includes the online library.</li>
+        <li data-reveal>Pay in full, or in up to six instalments at no extra cost.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 · The deep end (black) -->
+  <section class="section on-black deep">
+    <div class="wrap deep__grid">
+      <div>
+        <span class="label" data-reveal>after the initiation</span>
+        <Headline text="Then there's the deep end." italic="the deep end." size="xxl" />
+      </div>
+      <div class="deep__side">
+        <p class="lede" data-reveal>For those who've closed the initiation and still feel there's more. Two paths: Power and the Feral and Ritual and the Mystery.</p>
+        <div class="deep__paths" data-reveal>
+          <span class="display d-s">Power and <em>the Feral</em></span>
+          <span class="display d-s">Ritual and <em>the Mystery</em></span>
+        </div>
+        <p data-reveal><a class="link-arrow" href="#" aria-disabled="true" title="Page to come">What's possible here <span class="arr">→</span></a> <span class="mono muted">[page to come]</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · How we begin (white) -->
+  <section class="section on-white" id="begin">
+    <div class="wrap">
+      <span class="label" data-reveal>begin</span>
+      <Headline text="First a call. Then a session that already changes something." italic="already changes something." size="xl" />
+      <ol class="steps">
+        {begin.map((s) => (
+          <li class="step" data-reveal>
+            <span class="step__n display">{s.n}</span>
+            <p>{s.t && <strong>{s.t} </strong>}{s.b}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="btn-row" data-reveal style="margin-top:56px"><a class="btn" href={BOOK_CALL} data-magnetic>Book a call <span class="arr">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- 13 · Questions (white) -->
+  <section class="section on-white faq-sec">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="label" data-reveal>questions</span>
+        <p class="display d-l" data-reveal style="margin-top:20px">Questions</p>
+      </div>
+      <!-- LEGAL REVIEW -->
+      <div class="acc" data-acc>
+        {faq.map((f, i) => (
+          <div class="acc__item" data-acc-item>
+            {f.legal && <Fragment set:html="<!-- LEGAL REVIEW: [Lawyer] check before going live -->" />}
+            <h3 class="acc__h">
+              <button type="button" class="acc__btn" data-acc-btn aria-expanded="false" aria-controls={`faq-${i}`} id={`faq-b-${i}`}>
+                <span>{f.q}</span><span class="acc__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id={`faq-${i}`} role="region" aria-labelledby={`faq-b-${i}`}><div><p>{f.a}</p></div></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; padding: calc(var(--header-h) + 48px) 0 clamp(64px, 8vw, 110px); }
+  .hero__img-hook { position: absolute; top: var(--header-h); bottom: 0; right: 0; left: 36%; z-index: 0; overflow: hidden; }
+  .hero__img-hook img { width: 100%; height: 112%; object-fit: cover; object-position: 30% 70%; }
+  .hero__inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .hero__inner :global(h1) { max-width: 9ch; }
+  .hero__inner .lede { max-width: 26ch; }
+  .hero__scroll { position: absolute; right: var(--gutter); bottom: 32px; z-index: 1; color: var(--grey-light); writing-mode: vertical-rl; letter-spacing: .2em; }
+  .hero__scroll::after { content: ''; display: inline-block; width: 1px; height: 56px; background: var(--grey-light); margin-top: 12px; animation: drip 2.4s var(--ease-out) infinite; transform-origin: top; }
+  @keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  @media (max-width: 900px) {
+    .hero { align-items: flex-end; padding-top: calc(var(--header-h) + 50svh + 32px); }
+    .hero__img-hook { left: 0; bottom: auto; height: 50svh; }
+    .hero__img-hook img { object-position: 50% 60%; }
+    .hero__scroll { display: none; }
+  }
+
+  /* Split */
+  .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 120px); }
+  .sticky { position: sticky; top: calc(var(--header-h) + 32px); display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .split :global(.split__photo) { width: min(100%, 420px); margin-top: 24px; }
+  .prose-l { font-size: clamp(1.1rem, .5vw + 1rem, 1.3rem); }
+  .big-p { font-family: var(--serif); font-size: var(--d-m); line-height: 1.08; margin: 1.2em 0 !important; color: var(--black); }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } .sticky { position: static; } }
+
+  /* Current */
+  .current :global(.current__h) { margin: 28px 0 clamp(48px, 7vw, 96px); max-width: 14ch; }
+  .current__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
+  .current__big { font-weight: 700; font-size: 1.25em; }
+  .serif-i { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--blood); font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.15; display: block; margin-top: .4em; }
+  .current__aside { margin-top: 2em !important; padding-left: 20px; border-left: 3px solid var(--black); color: var(--grey-ink); }
+  @media (max-width: 900px) { .current__grid { grid-template-columns: 1fr; } }
+
+  /* Come to me if */
+  .idx { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); margin-top: clamp(48px, 7vw, 96px); }
+  .idx__nav { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; }
+  .idx__nav ol { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid var(--grey-ink); }
+  .idx__nav li { border-bottom: 1px solid var(--grey-ink); }
+  .idx__nav a { display: flex; gap: 18px; align-items: baseline; padding: 18px 0; text-decoration: none; font-weight: 600; font-size: 1.125rem; color: var(--grey-light); transition: color .4s, padding .5s var(--ease-out); }
+  .idx__nav a .mono { color: var(--grey-light); }
+  .idx__nav a.is-active, .idx__nav a:hover { color: var(--white); padding-left: 12px; }
+  .idx__nav a.is-active .mono { color: var(--bright); }
+  .idx__panel { padding-bottom: clamp(56px, 8vw, 110px); }
+  .idx__panel h3 { margin-bottom: 28px; }
+  .idx__panel ul { list-style: none; margin: 0; padding: 0; }
+  .idx__panel li { position: relative; padding: 20px 0 20px 40px; border-top: 1px solid var(--grey-ink); font-size: clamp(1.1rem, .6vw + 1rem, 1.35rem); line-height: 1.45; transition: color .3s; }
+  .idx__panel li::before { content: ''; position: absolute; left: 0; top: 33px; width: 20px; height: 2px; background: var(--bright); transform: scaleX(.4); transform-origin: left; transition: transform .5s var(--ease-out); }
+  .idx__panel li:hover::before { transform: scaleX(1); }
+  @media (max-width: 900px) { .idx { grid-template-columns: 1fr; } .idx__nav { position: static; } .idx__nav :global(.idx__photo) { display: none; } }
+
+  /* Why */
+  .why :global(.why__h) { margin: 28px 0 clamp(48px, 6vw, 80px); max-width: 15ch; }
+  .why__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .why__q { font-family: var(--serif); font-style: italic; font-size: 1.5em; line-height: 1.2; display: block; margin: .5em 0; color: var(--black); quotes: '“' '”'; }
+  .why :global(.why__photo) { margin-top: 40px; max-width: 360px; }
+  @media (max-width: 900px) { .why__grid { grid-template-columns: 1fr; } }
+
+  /* Lineage */
+  .lineage__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); margin-top: clamp(40px, 6vw, 80px); }
+  .lineage__lead { font-family: var(--serif); font-size: var(--d-m); line-height: 1.08; color: var(--white); }
+  .rite { list-style: none; margin: clamp(64px, 9vw, 130px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--bright); }
+  .rite li { padding-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .rite .mono { color: var(--bright); }
+  .rite .display { font-size: var(--d-l); color: var(--white); }
+  .rite em { color: var(--bright); }
+  @media (max-width: 760px) { .lineage__grid, .rite { grid-template-columns: 1fr; } .rite li { padding: 20px 0; border-bottom: 1px solid var(--grey-ink); } }
+
+  /* The path */
+  .hpath { position: relative; overflow: hidden; padding: var(--section) 0; }
+  .hpath__track { display: flex; gap: clamp(32px, 4vw, 64px); padding: 0 var(--gutter); align-items: stretch; width: max-content; }
+  .hpath__intro { width: min(560px, 80vw); display: flex; flex-direction: column; gap: 24px; justify-content: center; flex: none; }
+  .hpath__hint { color: var(--grey-ink); }
+  .stage { width: min(520px, 82vw); flex: none; border-top: 2px solid var(--black); padding-top: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .stage:nth-of-type(2) { border-color: var(--blood); }
+  .stage__num { font-size: clamp(6rem, 13vw, 12rem); line-height: .8; color: var(--blood); }
+  .stage h3 { font-size: clamp(1.8rem, 2.8vw, 2.6rem); }
+  .stage__sub { color: var(--black); }
+  .stage__sub em { color: var(--blood); }
+  .stage__body { font-size: 1.0625rem; line-height: 1.6; }
+  .hpath__ui { margin-top: 56px; display: flex; flex-direction: column; gap: 16px; }
+  .hpath__dots { display: flex; gap: 24px; flex-wrap: wrap; font-family: var(--mono); font-size: .75rem; text-transform: lowercase; color: var(--grey-ink); }
+  .hpath__dots span { transition: color .3s; }
+  .hpath__dots span.is-active { color: var(--blood); }
+  .hpath__bar { height: 2px; background: var(--grey-board); }
+  .hpath__bar span { display: block; height: 100%; background: var(--blood); transform: scaleX(0); transform-origin: left; }
+  @media (max-width: 999px) {
+    .hpath__track { flex-direction: column; width: auto; gap: 56px; }
+    .hpath__intro, .stage { width: auto; }
+    .hpath__hint, .hpath__ui { display: none; }
+    .stage__num { font-size: 5rem; }
+  }
+
+  /* Container */
+  .container-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 120px); }
+  .agree { list-style: none; margin: 0; padding: 0; counter-reset: a; }
+  .agree li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 26px 0; border-top: 1px solid var(--grey-ink); color: var(--grey-ink); transition: color .6s var(--ease-out); }
+  .agree li p { font-size: clamp(1.15rem, .8vw + 1rem, 1.5rem); line-height: 1.4; font-weight: 500; }
+  .agree li .mono { padding-top: 6px; transition: color .6s; }
+  :global(html:not(.motion)) .agree li, .agree :global(li.is-on) { color: var(--white); }
+  .agree :global(li.is-on) .mono { color: var(--bright); }
+  @media (max-width: 900px) { .container-grid { grid-template-columns: 1fr; } .container-grid .sticky { position: static; } }
+
+  /* Rhythm */
+  .rhythm { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: clamp(48px, 7vw, 96px); border: 2px solid var(--black); }
+  .rhythm__card { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; gap: 18px; transition: background-color .5s; }
+  .r-white { background: var(--white); }
+  .rhythm__fig { font-size: clamp(4rem, 9vw, 8.5rem); line-height: .85; }
+  .r-white .rhythm__fig em { color: var(--blood); }
+  .r-black .rhythm__fig em { color: var(--bright); }
+  .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  @media (max-width: 800px) { .rhythm, .photo-pair { grid-template-columns: 1fr; } }
+
+  /* Prices */
+  .city-switch { display: inline-flex; margin: clamp(36px, 5vw, 64px) 0 28px; border: 2px solid var(--black); }
+  .city-switch button { font: 700 1rem var(--sans); padding: 14px 22px; background: transparent; color: var(--white); border: 0; cursor: pointer; transition: background-color .4s, color .4s; }
+  .city-switch button[aria-pressed='true'] { background: var(--black); color: var(--white); }
+  .city-switch button[aria-pressed='false']:hover { background: rgba(0,0,0,.0); text-decoration: underline; text-underline-offset: 4px; }
+  .price-grid { display: grid; grid-template-columns: 2fr 3fr; gap: 16px; }
+  .price { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; gap: 12px; border: 2px solid var(--black); }
+  .price--first { color: var(--white); }
+  .price--first .label { color: var(--white); }
+  .price__fig { font-size: clamp(4.5rem, 10vw, 9.5rem); line-height: .85; color: var(--black); }
+  .price--main { border-color: var(--white); }
+  .price--main .price__fig { color: var(--blood); }
+  .price--main .label { color: var(--grey-ink); }
+  .price__note { font-weight: 600; }
+  .price-list { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+  .price-list li { padding: 18px 0 18px 32px; border-top: 1px solid var(--black); position: relative; font-weight: 500; }
+  .price-list li::before { content: '→'; position: absolute; left: 0; color: var(--black); }
+  @media (max-width: 800px) { .price-grid, .price-list { grid-template-columns: 1fr; } }
+
+  /* Deep end */
+  .deep__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(40px, 6vw, 96px); align-items: end; }
+  .deep__side { display: flex; flex-direction: column; gap: 28px; }
+  .deep__paths { display: flex; flex-direction: column; gap: 6px; padding: 20px 0; border-block: 1px solid var(--grey-ink); }
+  .deep__paths .display { color: var(--white); }
+  @media (max-width: 900px) { .deep__grid { grid-template-columns: 1fr; } }
+
+  /* Begin */
+  .steps { list-style: none; margin: clamp(48px, 7vw, 96px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 2px solid var(--black); }
+  .step { padding: 28px 28px 0 0; display: flex; flex-direction: column; gap: 18px; }
+  .step + .step { padding-left: 28px; border-left: 1px solid var(--grey-board); }
+  .step__n { font-size: clamp(3.5rem, 6vw, 5.5rem); line-height: .85; color: var(--blood); }
+  .step strong { font-weight: 800; }
+  @media (max-width: 1000px) { .steps { grid-template-columns: 1fr 1fr; } .step:nth-child(3) { padding-left: 0; border-left: 0; } }
+  @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } .step, .step + .step { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--grey-board); } }
+
+  /* FAQ */
+  .faq-sec { padding-top: 0; }
+  .faq-sec .wrap { border-top: 2px solid var(--black); padding-top: var(--section); }
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); }
+  .acc__item { border-top: 1px solid var(--grey-ink); }
+  .acc__item:last-child { border-bottom: 1px solid var(--grey-ink); }
+  .acc__h { margin: 0; }
+  .acc__btn { width: 100%; display: flex; justify-content: space-between; gap: 24px; align-items: center; text-align: left; background: none; border: 0; padding: 24px 0; cursor: pointer; font: 600 clamp(1.1rem, .6vw + 1rem, 1.35rem)/1.35 var(--sans); color: var(--black); transition: color .3s, padding .5s var(--ease-out); }
+  .acc__btn:hover { color: var(--blood); padding-left: 10px; }
+  .acc__icon { position: relative; width: 22px; height: 22px; flex: none; }
+  .acc__icon::before, .acc__icon::after { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: currentColor; transition: transform .5s var(--ease-out); }
+  .acc__icon::after { transform: rotate(90deg); }
+  .acc__item.is-open .acc__icon::after { transform: rotate(0); }
+  .acc__item.is-open .acc__btn { color: var(--blood); }
+  .acc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease-out); }
+  .acc__panel > div { overflow: hidden; }
+  .acc__panel p { padding: 0 48px 28px 0; max-width: 62ch; color: var(--grey-ink); }
+  .acc__item.is-open .acc__panel { grid-template-rows: 1fr; }
+  @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } }
+</style>

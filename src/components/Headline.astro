@@ -1,0 +1,34 @@
+---
+/**
+ * A DM Serif Display headline. `italic` is the part of `text` set in italic,
+ * as given in the copy. Each word is wrapped so it can rise into view.
+ */
+interface Props {
+  text: string;
+  italic?: string;
+  as?: 'h1' | 'h2' | 'h3' | 'p';
+  size?: 'xxl' | 'xl' | 'l' | 'm' | 's';
+  class?: string;
+  id?: string;
+  split?: boolean;
+}
+const { text, italic = '', as: Tag = 'h2', size = 'l', class: cls = '', id, split = true } = Astro.props;
+
+type Part = { t: string; it: boolean };
+const parts: Part[] = [];
+const i = italic ? text.lastIndexOf(italic) : -1;
+if (i >= 0) {
+  if (i > 0) parts.push({ t: text.slice(0, i), it: false });
+  parts.push({ t: italic, it: true });
+  if (i + italic.length < text.length) parts.push({ t: text.slice(i + italic.length), it: false });
+} else parts.push({ t: text, it: false });
+
+const words = (s: string) => s.split(/(\s+)/).filter((x) => x.length);
+---
+<Tag class:list={['display', `d-${size}`, cls]} id={id} data-split={split ? '' : undefined} aria-label={text}>
+  {parts.map((p) => {
+    const ws = words(p.t).map((w) => (/^\s+$/.test(w) ? ' ' : w));
+    const inner = ws.map((w) => (w === ' ' ? ' ' : <span class="w" aria-hidden="true"><span class="wi">{w}</span></span>));
+    return p.it ? <em>{inner}</em> : inner;
+  })}
+</Tag>

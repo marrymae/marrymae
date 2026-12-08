@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+import { u } from '../lib/url';
+import { NAV, BOOK_CALL } from '../lib/site';
+
+interface Props { title: string; description?: string; legalReview?: boolean; }
+const { title, description = "Marry Mae guides singles and couples to connect heart and sex, in person and in the body, so that their intimacy becomes real and their eroticism lasts.", legalReview = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === u('/') ? path === href : path.startsWith(href));
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content={new URL(u('/img/table.jpg'), Astro.site).href} />
+  <link rel="icon" href={u('/favicon.png')} type="image/png" />
+  <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+  <script is:inline>
+    (function () {
+      var d = document.documentElement;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) d.classList.add('motion');
+      if (!reduce && sessionStorage.getItem('mm-curtain') === '1') { d.classList.add('is-entering'); sessionStorage.removeItem('mm-curtain'); }
+      // Failsafe: never leave content hidden if the motion script cannot run.
+      setTimeout(function () { if (!window.__mmMotion) { d.classList.remove('motion'); d.classList.remove('is-entering'); } }, 2500);
+    })();
+  </script>
+  {legalReview && <Fragment set:html="<!-- LEGAL REVIEW -->" />}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header on-black" data-header>
+    <div class="wrap">
+      <a class="wordmark" href={u('/')} aria-label="Marry Mae, home" data-cursor="link">Marry <em>Mae</em></a>
+      <nav class="nav" aria-label="Main">
+        {NAV.slice(1).map((n) => <a class="nl" href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a class="btn" href={BOOK_CALL} data-magnetic>Book a call <span class="arr">→</span></a>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+        <span></span><span></span><span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" data-menu aria-hidden="true">
+    <ul>
+      {NAV.map((n) => <li><a class="ml" href={n.href} tabindex="-1">{n.label === 'Events' ? <em>{n.label}</em> : n.label}</a></li>)}
+    </ul>
+    <div class="menu-foot on-black">
+      <a class="btn" href={BOOK_CALL} tabindex="-1">Book a call <span class="arr">→</span></a>
+      <span class="label label--plain">lisbon · london · berlin · paris</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer on-black">
+    <div class="wrap">
+      <a class="big-mark" href={u('/')} aria-label="Marry Mae, home" data-reveal>Marry <em>Mae</em></a>
+      <div class="foot-grid">
+        <p class="foot-line">Eroticism that lasts, <em>because it's real.</em></p>
+        <div>
+          <p class="label label--plain" style="margin-bottom:16px">pages</p>
+          <ul>{NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+        </div>
+        <div>
+          <p class="label label--plain" style="margin-bottom:16px">cities</p>
+          <ul class="mono" style="color:var(--grey-light)"><li>lisbon</li><li>london</li><li>berlin</li><li>paris</li></ul>
+        </div>
+      </div>
+      <div class="foot-bottom mono">
+        <span>© {year} marry mae</span>
+        <span>make slow hot again.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="curtain" aria-hidden="true" data-curtain><span class="curtain__mark">m<em>m</em></span></div>
+  <div class="cursor" aria-hidden="true" data-cursor-dot><span class="cursor__txt" data-cursor-txt></span></div>
+
+  <script>
+    import { initMotion } from '../scripts/motion';
+    initMotion();
+  </script>
+</body>
+</html>

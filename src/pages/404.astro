@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Headline from '../components/Headline.astro';
+import { u } from '../lib/url';
+---
+<Base title="Not found · Marry Mae">
+  <section class="section on-blood" style="min-height:100svh;display:flex;align-items:center" data-hero>
+    <div class="wrap" style="display:flex;flex-direction:column;gap:40px;align-items:flex-start">
+      <span class="label" style="color:var(--white)">404</span>
+      <Headline as="h1" size="xxl" text="Get real. Stay turned on." italic="Stay turned on." />
+      <a class="btn" href={u('/')}>Home <span class="arr">→</span></a>
+    </div>
+  </section>
+</Base>

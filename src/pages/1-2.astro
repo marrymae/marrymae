@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Headline from '../components/Headline.astro';
+import Photo from '../components/Photo.astro';
+import Marquee from '../components/Marquee.astro';
+import ToCome from '../components/ToCome.astro';
+import { photos } from '../lib/photos';
+import { BOOK_CALL } from '../lib/site';
+---
+<Base title="1:2 · Marry Mae" legalReview>
+  <!-- LEGAL REVIEW: hands-on offer page. Copy to come. -->
+
+  <section class="hero on-black" data-hero>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <span class="label" data-reveal>1:2</span>
+        <Headline as="h1" size="xxl" text="1:2" italic="2" class="hero__h" />
+        <ToCome what="hero headline and line" />
+        <div class="btn-row" data-reveal><a class="btn" href={BOOK_CALL} data-magnetic>Book a call <span class="arr">→</span></a></div>
+      </div>
+      <div class="hero__ph" data-hero-img><Photo slot={photos.two} ratio="4/5" reveal={false} /></div>
+    </div>
+  </section>
+
+  <div class="on-blood">
+    <Marquee lines={[{ text: 'Get real. Stay turned on.', italic: 'Stay turned on.' }, { text: 'Make slow hot again.', italic: 'hot again.' }]} />
+  </div>
+
+  <section class="section on-white">
+    <div class="wrap two-col">
+      <div><span class="label" data-reveal>what this is</span><div style="margin-top:24px"><ToCome what="section headline and copy" /></div></div>
+      <div class="photo-pair">
+        <Photo slot={photos.hands} ratio="3/4" />
+        <Photo slot={photos.tableCloth} ratio="3/4" class="offset" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-flesh">
+    <div class="wrap">
+      <span class="label" data-reveal>quote panel</span>
+      <div style="margin-top:24px"><ToCome what="pull quote" /></div>
+    </div>
+  </section>
+
+  <section class="section on-black">
+    <div class="wrap two-col">
+      <Photo slot={photos.room} ratio="4/5" />
+      <div><span class="label" data-reveal>how it works</span><div style="margin-top:24px"><ToCome what="structure, rhythm and agreements" /></div></div>
+    </div>
+  </section>
+
+  <section class="section on-blood">
+    <div class="wrap cta">
+      <Headline text="Make slow hot again." italic="hot again." size="xxl" />
+      <div data-reveal><a class="btn btn--white" href={BOOK_CALL} data-magnetic>Book a call <span class="arr">→</span></a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 48px) 0 80px; overflow: hidden; }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .hero__text { display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
+  .hero :global(.hero__h) { font-size: clamp(8rem, 26vw, 24rem); line-height: .8; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .photo-pair :global(.offset) { margin-top: 80px; }
+  .cta { display: flex; flex-direction: column; gap: 48px; align-items: flex-start; }
+  @media (max-width: 860px) { .hero__grid, .two-col { grid-template-columns: 1fr; } }
+</style>

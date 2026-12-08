@@ -1,0 +1,197 @@
+---
+import Base from '../layouts/Base.astro';
+import Headline from '../components/Headline.astro';
+import Photo from '../components/Photo.astro';
+import Marquee from '../components/Marquee.astro';
+import ToCome from '../components/ToCome.astro';
+import { photos } from '../lib/photos';
+import { u } from '../lib/url';
+import { BOOK_CALL, POSITIONING } from '../lib/site';
+
+const doors = [
+  { href: u('/1-1/'), name: '1:1', line: 'An initiation, through the body.', italic: 'through the body.', img: photos.tableCup },
+  { href: u('/1-2/'), name: '1:2', line: '', italic: '', img: photos.two },
+  { href: u('/events/'), name: 'Events', line: '', italic: '', img: photos.performers },
+];
+const gallery = [photos.tableCup, photos.skin, photos.tableChair, photos.hands, photos.tableCloth, photos.marry, photos.ritual];
+---
+<Base title="Marry Mae · Eroticism that lasts, because it's real." description={POSITIONING}>
+
+  <!-- Hero (black) -->
+  <section class="hero on-black" data-hero>
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <span class="label" data-reveal>marry mae</span>
+        <Headline as="h1" size="xxl" text="Eroticism that lasts, because it's real." italic="because it's real." />
+        <div class="btn-row" data-reveal>
+          <a class="btn" href={u('/1-1/')} data-magnetic>1:1 <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href={u('/1-2/')} data-magnetic>1:2 <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href={u('/events/')} data-magnetic>Events <span class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="hero__stack" aria-hidden="false">
+        <div class="hs hs--a" data-hero-img data-speed="-14"><img src={photos.table.src} alt={photos.table.alt} fetchpriority="high" /></div>
+        <div class="hs hs--b" data-speed="10"><img src={photos.tableChair.src} alt={photos.tableChair.alt} /></div>
+        <div class="hs hs--c" data-speed="22"><span>m<em>m</em></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="on-blood">
+    <Marquee lines={[{ text: 'Make slow hot again.', italic: 'hot again.' }, { text: 'Get real. Stay turned on.', italic: 'Stay turned on.' }]} />
+  </div>
+
+  <!-- Positioning (white) -->
+  <section class="section on-white">
+    <div class="wrap pos">
+      <span class="label" data-reveal>what marry mae does</span>
+      <p class="pos__text" data-scrub>{POSITIONING}</p>
+      <ToCome what="homepage intro" />
+    </div>
+  </section>
+
+  <!-- Ways in (black) -->
+  <section class="section on-black doors" data-preview-list>
+    <div class="wrap">
+      <span class="label" data-reveal>ways in</span>
+      <ul class="doors__list">
+        {doors.map((d, i) => (
+          <li data-preview-row>
+            <a class="door" href={d.href} data-cursor-label="open">
+              <span class="mono door__n">0{i + 1}</span>
+              <span class="door__name display">{d.name}</span>
+              <span class="door__line">
+                {d.line ? <span class="display d-s">{d.line.replace(d.italic, '')}<em>{d.italic}</em></span> : <span class="mono muted">[copy to come]</span>}
+              </span>
+              <span class="door__arr" aria-hidden="true">→</span>
+            </a>
+            <Photo slot={d.img} ratio="16/10" class="door__mobile-img" />
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="preview" data-preview aria-hidden="true">
+      {doors.map((d) => d.img.src
+        ? <img data-preview-img src={d.img.src} alt="" />
+        : <div data-preview-img class={`preview__ph g-${d.img.ground}`}><span>m<em>m</em></span><small>photo to come</small></div>)}
+    </div>
+  </section>
+
+  <!-- Quote panel (flesh) -->
+  <section class="section on-flesh quote">
+    <div class="wrap quote__grid">
+      <Photo slot={photos.tableChair} ratio="4/5" class="quote__photo" />
+      <div class="quote__text">
+        <span class="label" data-reveal>from 1:1 · the current</span>
+        <Headline text="How you are in bed is how you are in life." italic="in life." size="xl" />
+        <p data-reveal><a class="link-arrow" href={u('/1-1/')}>1:1 <span class="arr">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Campaign (blood) -->
+  <section class="section on-blood campaign">
+    <div class="wrap">
+      <Headline text="Make slow hot again." italic="hot again." size="xxl" class="campaign__h" />
+      <div class="campaign__row">
+        <Headline text="Get real. Stay turned on." italic="Stay turned on." size="l" as="p" class="campaign__sub" />
+        <div data-reveal><a class="btn btn--white" href={BOOK_CALL} data-magnetic>Book a call <span class="arr">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photos (white) -->
+  <section class="section on-white gallery-sec">
+    <div class="wrap gallery-head">
+      <span class="label" data-reveal>photos</span>
+      <p class="mono muted" data-reveal>drag or scroll →</p>
+    </div>
+    <div class="gallery" data-drag tabindex="0" aria-label="Photos">
+      {gallery.map((g, i) => <Photo slot={g} class={`gallery__item gi-${i % 3}`} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { min-height: 100svh; padding: calc(var(--header-h) + 56px) 0 clamp(56px, 7vw, 96px); display: flex; align-items: center; overflow: hidden; }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .hero__text { display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
+  .hero__stack { position: relative; height: min(78svh, 760px); }
+  .hs { position: absolute; overflow: hidden; background: var(--black); }
+  .hs img { width: 100%; height: 100%; object-fit: cover; }
+  .hs--a { inset: 0 0 16% 14%; }
+  .hs--a img { object-position: 45% 50%; }
+  .hs--b { width: 46%; aspect-ratio: 4/5; left: 0; bottom: 0; border: 8px solid var(--black); }
+  .hs--c { width: 26%; aspect-ratio: 1; right: -4%; bottom: 6%; background: var(--blood); display: grid; place-items: center; }
+  .hs--c span { font-family: var(--serif); color: var(--white); font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1; }
+  .hs--c em { color: var(--black); }
+  @media (max-width: 900px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__stack { height: 64svh; order: -1; }
+  }
+
+  .pos { display: flex; flex-direction: column; gap: 40px; align-items: flex-start; }
+  .pos__text { font-family: var(--serif); font-size: var(--d-l); line-height: 1.04; letter-spacing: -.01em; margin: 0; max-width: 20ch; }
+
+  .doors { position: relative; }
+  .doors__list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--grey-ink); }
+  .doors__list li { border-bottom: 1px solid var(--grey-ink); }
+  .door { position: relative; z-index: 2; display: grid; grid-template-columns: 56px minmax(0, 4fr) minmax(0, 6fr) 48px; gap: 24px; align-items: center; padding: clamp(24px, 3vw, 40px) 0; text-decoration: none; color: var(--white); }
+  .door__n { color: var(--grey-light); }
+  .door__name { font-size: var(--d-xl); line-height: .9; transition: transform .7s var(--ease-out), color .4s; }
+  .door__line em { color: var(--bright); }
+  .door__arr { font-size: 2rem; transition: transform .6s var(--ease-out); justify-self: end; }
+  .door:hover .door__name { transform: translateX(24px); color: var(--bright); }
+  .door:hover .door__arr { transform: translateX(-8px) rotate(-45deg); }
+  .doors :global(.door__mobile-img) { display: none; }
+  .preview { position: absolute; left: 0; top: 0; width: 340px; aspect-ratio: 4/5; margin: -210px 0 0 -170px; pointer-events: none; z-index: 1; opacity: 0; transform: scale(.6); overflow: hidden; }
+  .preview > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .preview__ph { display: grid; place-items: center; font-family: var(--serif); font-size: 7rem; }
+  .preview__ph small { position: absolute; left: 14px; bottom: 12px; font: 500 .75rem var(--mono); }
+  .preview__ph.g-black { background: var(--grey-ink); color: var(--black); }
+  .preview__ph.g-flesh { background: var(--flesh); color: var(--white); }
+  .preview__ph em { font-style: italic; }
+  @media (hover: none), (max-width: 860px) {
+    .preview { display: none; }
+    .doors :global(.door__mobile-img) { display: block; margin-bottom: 28px; }
+    .door { grid-template-columns: 40px 1fr 32px; }
+    .door__line { grid-column: 2 / 3; }
+  }
+
+  .quote__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .quote__text { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  @media (max-width: 860px) { .quote__grid { grid-template-columns: 1fr; } }
+
+  .campaign :global(.campaign__h) { max-width: 9ch; }
+  .campaign__row { margin-top: clamp(40px, 6vw, 80px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+  .campaign :global(.campaign__sub) { max-width: 14ch; }
+
+  .gallery-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+  .gallery { display: flex; gap: 16px; overflow-x: auto; padding: 0 var(--gutter) 24px; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); cursor: grab; scrollbar-width: thin; scrollbar-color: var(--blood) var(--grey-board); }
+  .gallery.is-drag { cursor: grabbing; scroll-snap-type: none; }
+  .gallery :global(.gallery__item) { flex: none; scroll-snap-align: start; height: clamp(320px, 52vw, 620px); aspect-ratio: 4/5; }
+  .gallery :global(.gi-1) { aspect-ratio: 3/4; margin-top: 64px; }
+  .gallery :global(.gi-2) { aspect-ratio: 1; }
+  .gallery :global(img) { pointer-events: none; }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  // Drag to scroll the photo strip
+  document.querySelectorAll<HTMLElement>('[data-drag]').forEach((el) => {
+    let down = false, x0 = 0, s0 = 0;
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; x0 = e.clientX; s0 = el.scrollLeft; el.classList.add('is-drag'); });
+    window.addEventListener('pointerup', () => { down = false; el.classList.remove('is-drag'); });
+    el.addEventListener('pointermove', (e) => { if (down) el.scrollLeft = s0 - (e.clientX - x0) * 1.4; });
+  });
+  // Hero stack drifts at different speeds
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => {
+      gsap.registerPlugin(ScrollTrigger);
+      document.querySelectorAll<HTMLElement>('.hs[data-speed]').forEach((el) => {
+        gsap.to(el, { yPercent: Number(el.dataset.speed), ease: 'none', scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true } });
+      });
+      gsap.from('.hs--b, .hs--c', { yPercent: 30, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .15, delay: .5 });
+    });
+  }
+</script>

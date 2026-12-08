@@ -1,0 +1,24 @@
+---
+import type { PhotoSlot } from '../lib/photos';
+interface Props {
+  slot: PhotoSlot;
+  class?: string;
+  ratio?: string; // e.g. '4/5'
+  parallax?: boolean;
+  reveal?: boolean;
+  eager?: boolean;
+  style?: string;
+}
+const { slot, class: cls = '', ratio, parallax = true, reveal = true, eager = false, style = '' } = Astro.props;
+const st = `${ratio ? `aspect-ratio:${ratio};` : ''}${style}`;
+---
+{slot.src ? (
+  <figure class:list={['photo', cls]} style={st} data-photo={reveal ? '' : undefined} data-parallax={parallax ? '' : undefined}>
+    <img src={slot.src} alt={slot.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </figure>
+) : (
+  <figure class:list={['photo', 'photo--ph', `g-${slot.ground ?? 'flesh'}`, cls]} style={st} data-photo={reveal ? '' : undefined} role="img" aria-label={`Photo to come: ${slot.alt}`}>
+    <span class="ph-mark" aria-hidden="true"><span>m<em>m</em></span></span>
+    <figcaption class="ph-note">photo to come · {slot.note}</figcaption>
+  </figure>
+)}

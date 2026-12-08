@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Headline from '../components/Headline.astro';
+import Photo from '../components/Photo.astro';
+import Marquee from '../components/Marquee.astro';
+import ToCome from '../components/ToCome.astro';
+import { photos } from '../lib/photos';
+
+/** Add events here: { date: '2027-01-30', title: '…', place: 'lisbon', url: 'https://…' } */
+const events: { date: string; title: string; place: string; url?: string }[] = [];
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toLowerCase();
+---
+<Base title="Events · Marry Mae">
+  <section class="hero on-blood" data-hero>
+    <div class="wrap">
+      <span class="label" data-reveal>events</span>
+      <Headline as="h1" size="xxl" text="Events" class="hero__h" />
+      <div class="hero__row">
+        <ToCome what="events intro" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-black">
+    <div class="wrap">
+      <div class="ev-head"><span class="label" data-reveal>upcoming</span><span class="mono muted" data-reveal>date · event · place</span></div>
+      <ol class="ev">
+        {events.length ? events.map((e) => (
+          <li data-reveal>
+            <a class="ev__row" href={e.url ?? '#'}>
+              <span class="mono ev__date">{fmt(e.date)}</span>
+              <span class="display d-m ev__title">{e.title}</span>
+              <span class="mono ev__place">{e.place}</span>
+              <span class="ev__arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+        )) : [1, 2, 3].map(() => (
+          <li data-reveal>
+            <div class="ev__row ev__row--empty">
+              <span class="mono ev__date">date to come</span>
+              <span class="display d-m ev__title">[copy to come]</span>
+              <span class="mono ev__place">place to come</span>
+              <span class="ev__arr" aria-hidden="true">→</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section on-white">
+    <div class="wrap ev-photos">
+      <Photo slot={photos.performers} ratio="3/4" />
+      <Photo slot={photos.tableCup} ratio="3/4" class="mid" />
+      <Photo slot={photos.ritual} ratio="3/4" />
+    </div>
+    <div class="wrap" style="margin-top:56px"><ToCome what="about the events" /></div>
+  </section>
+
+  <div class="on-black">
+    <Marquee lines={[{ text: 'Make slow hot again.', italic: 'hot again.' }, { text: 'Get real. Stay turned on.', italic: 'Stay turned on.' }]} />
+  </div>
+</Base>
+<style>
+  .hero { min-height: 92svh; display: flex; align-items: flex-end; padding: calc(var(--header-h) + 48px) 0 clamp(48px, 7vw, 96px); overflow: hidden; }
+  .hero :global(.hero__h) { font-size: clamp(5.5rem, 22vw, 22rem); line-height: .8; margin: 24px 0 40px; color: var(--black); }
+  .hero .label { color: var(--white); }
+  .ev-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+  .ev { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--grey-ink); }
+  .ev li { border-bottom: 1px solid var(--grey-ink); }
+  .ev__row { display: grid; grid-template-columns: 180px 1fr 160px 40px; gap: 24px; align-items: center; padding: 32px 0; text-decoration: none; color: var(--white); transition: padding .6s var(--ease-out), color .4s; }
+  a.ev__row:hover { padding-left: 16px; color: var(--bright); }
+  .ev__row--empty { color: var(--grey-ink); }
+  .ev__row--empty .mono { color: var(--grey-light); }
+  .ev__date { color: var(--bright); }
+  .ev__arr { font-size: 1.6rem; justify-self: end; }
+  .ev-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ev-photos :global(.mid) { margin-top: 96px; }
+  @media (max-width: 760px) { .ev__row { grid-template-columns: 1fr; gap: 8px; } .ev__arr { display: none; } .ev-photos { grid-template-columns: 1fr 1fr; } .ev-photos :global(.mid) { margin-top: 48px; } }
+</style>
