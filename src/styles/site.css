@@ -136,30 +136,22 @@ a.link-arrow:hover::after, .card:hover .link-arrow::after { transform: translate
 .hero--home { min-height: min(86vh, 900px); }
 
 /* ---------- Photo slots ----------
-   A photo becomes brand duotone: greyscale, then multiplied onto the tone colour,
-   so white turns blood or flesh and black stays black. "ink" stays black and white. */
+   Photos are shown exactly as they arrive: no filter, no blend, no recolouring.
+   Until a photo exists, the slot is a plain block with a mono caption. */
 .photo {
   position: relative; overflow: hidden; margin: 0;
   min-height: 380px; display: flex; align-items: flex-end; justify-content: center; padding: var(--space-5);
   font-family: var(--font-mono); font-size: 0.8125rem; text-align: center;
 }
-.photo--flesh { background: var(--flesh); color: var(--ink); }
-.photo--blood { background: var(--blood); color: var(--paper); }
-.photo--ink { background: var(--ink); color: var(--flesh); }
-.photo--filled { padding: 0; }
-.photo--filled img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); }
-.photo--flesh.photo--filled img, .photo--blood.photo--filled img { mix-blend-mode: multiply; }
-.photo--ink.photo--filled { background: var(--paper); }
-.photo--original { background: var(--ink); color: var(--paper); }
-.photo--original.photo--filled img { filter: none; }
+.photo--placeholder { background: var(--mist); color: var(--ink); }
+.photo--filled { padding: 0; background: var(--ink); }
+.photo--filled img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .photo--hero { min-height: 560px; }
 .photo--quote { min-height: 520px; }
 .photo--card { min-height: 0; aspect-ratio: 4 / 5; }
 .photo--band { min-height: 0; aspect-ratio: 21 / 9; }
 .photo--wide { min-height: 0; aspect-ratio: 16 / 9; }
 .photo__caption { display: block; }
-/* A black-and-white slot on a black section shows dark grey until its photo arrives. */
-.on-ink .photo--ink:not(.photo--filled) { background: var(--ink-soft); }
 
 /* Full-width image band */
 .band { background: var(--paper); }
@@ -442,7 +434,6 @@ a.link-arrow:hover::after, .card:hover .link-arrow::after { transform: translate
 }
 .polaroid--left { rotate: -2deg; }
 .polaroid .photo--polaroid { min-height: 0; aspect-ratio: 4 / 5; }
-.polaroid--hero { max-width: 480px; justify-self: end; }
 
 /* ---------- Homepage: the journeys (black) ---------- */
 .journeys .timeline { margin-top: var(--space-7); }
@@ -524,6 +515,23 @@ a.link-arrow:hover::after, .card:hover .link-arrow::after { transform: translate
 .begin li p { margin: 0; font-size: 1.0625rem; }
 .questions { padding-top: 0; }
 
+/* ---------- Homepage hero: black, the still life full-bleed (brand/BRAND.md, Homepage 1) ---------- */
+.site-header:has(.hero-still) { position: relative; min-height: 88vh; overflow: hidden; background: #080808; }
+.site-header:has(.hero-still) > .container { position: static; }
+.site-header:has(.hero-still) .nav { position: relative; z-index: 1; border-bottom-color: var(--paper); }
+.hero-still { position: absolute; top: 0; bottom: 0; right: 0; width: min(65%, 1100px); z-index: 0; }
+.hero-still img { width: 100%; height: 100%; object-fit: contain; object-position: right bottom; display: block; }
+.hero--home { position: relative; z-index: 1; display: block; min-height: 0; padding: var(--space-8) 0 var(--space-9); }
+.hero--home .hero__text { max-width: 620px; }
+.hero--home .hero__label { color: var(--paper-soft); }
+.hero--home .hero__intro { color: var(--paper); margin: 0; }
+
+/* The idea: one flesh-pink pull-quote block */
+.prose .pullquote, .pullquote {
+  background: var(--flesh); color: var(--ink); padding: var(--space-6); margin: var(--space-3) 0;
+  font-size: var(--size-body-l); font-weight: 500; line-height: 1.55;
+}
+
 /* ---------- Placeholder copy ---------- */
 .copy-to-come { margin: 0 0 var(--space-5); }
 
@@ -571,7 +579,6 @@ a.link-arrow:hover::after, .card:hover .link-arrow::after { transform: translate
   .pricegrid__row .pricegrid__name { grid-column: 1 / -1; }
   .pricegrid__row--head .pricegrid__name { display: none; }
   .hero--home .photo--hero { order: -1; }
-  .hero--home .polaroid--hero { order: -1; justify-self: center; max-width: 340px; }
   .polaroid { padding: var(--space-3) var(--space-3) var(--space-7); }
   .proof { grid-template-columns: 1fr; gap: var(--space-7); }
   .proof .polaroid { position: static; max-width: 340px; justify-self: center; }
@@ -598,4 +605,13 @@ a.link-arrow:hover::after, .card:hover .link-arrow::after { transform: translate
   .event__arrow { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
   .signup { grid-template-columns: 1fr; gap: var(--space-3); }
   .signup .btn { justify-self: start; }
+}
+
+/* Homepage hero below 1100px: text on black first, then the photo cropped 3:2 to the chair and the table */
+@media (max-width: 1100px) {
+  .site-header:has(.hero-still) { min-height: 0; }
+  .site-header:has(.hero-still) > .container { display: flex; flex-direction: column; }
+  .hero--home { padding-bottom: var(--space-6); }
+  .hero-still { position: static; order: 3; width: auto; margin: 0 calc(-1 * var(--space-5)); }
+  .hero-still img { height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center bottom; }
 }

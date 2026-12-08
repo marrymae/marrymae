@@ -11,7 +11,7 @@ interface Props {
   /** Shot from the shoot list, shown until the photo exists. */
   caption: string;
   alt: string;
-  tone: 'blood' | 'flesh' | 'ink';
+  tone?: 'original' | 'ink';
   src?: string;
 }
 const { href, label, title, line, cta, caption, alt, tone, src } = Astro.props;

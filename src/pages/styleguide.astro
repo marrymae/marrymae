@@ -15,7 +15,7 @@ import tokens from '../../brand/tokens.json';
 import Timeline from '../components/Timeline.astro';
 import Doors from '../components/Doors.astro';
 import Accordion from '../components/Accordion.astro';
-import { couples, oneToOne, euro, tasterFrom, names } from '../data/packages';
+import { couples, oneToOne, euro, tasterFrom, names } from '../data/october-offer';
 
 const colours = tokens.color.tokens;
 const typeStyles = tokens.type.groups.flatMap((g) => g.styles).filter((t) => t.name !== 'nav' && t.name !== 'button' && t.name !== 'label-s');
@@ -98,9 +98,8 @@ const grounds = ['paper', 'blood', 'ink', 'flesh'] as const;
       <div class="sg-block">
         <div class="sg-head"><span class="label">04 · photo slots</span><h2 class="display-s">Photo slots (until photos exist)</h2></div>
         <div class="cards">
-          <PhotoSlot caption="tone=flesh · duotone, black on flesh pink" alt="Photo slot, duotone black on flesh pink" tone="flesh" class="photo--card" />
-          <PhotoSlot caption="tone=blood · duotone, black on blood red" alt="Photo slot, duotone black on blood red" tone="blood" class="photo--card" />
-          <PhotoSlot caption="tone=ink · black and white" alt="Photo slot, black and white" tone="ink" class="photo--card" />
+          <PhotoSlot caption="placeholder · the shot from the shoot list" alt="Photo slot placeholder" class="photo--card" />
+          <PhotoSlot src="photos/hero-desktop.jpg" caption="" alt="An empty chair at a laid table with a dessert waiting, in low light." class="photo--card" />
         </div>
       </div>
     </div>
@@ -122,8 +121,8 @@ const grounds = ['paper', 'blood', 'ink', 'flesh'] as const;
       <div class="sg-block">
         <div class="sg-head"><span class="label">06 · offer cards</span></div>
         <div class="cards">
-          <OfferCard href="1-1" tone="blood" caption="photo: one body in slow light, shoulder" alt="One body in slow light seen from the shoulder" label={`1:1 · taster from ${tasterFrom(oneToOne)}`} title="1:1" line="Just you, your body and me as your guide. In my space in Lisbon, hands-on, at the pace your body can actually take." cta="Explore 1:1" />
-          <OfferCard href="couples" tone="flesh" caption="photo: two hands meeting on skin" alt="Two hands meeting on skin" label={`couples · taster from ${tasterFrom(couples)}`} title="Couples" line="A little sniff in four hours, the whole first journey in ten. In Lisbon or I come to you." cta="Explore couples work" />
+          <OfferCard href="1-1" caption="photo: one body in slow light, shoulder" alt="One body in slow light seen from the shoulder" label={`1:1 · taster from ${tasterFrom(oneToOne)}`} title="1:1" line="Just you, your body and me as your guide. In my space in Lisbon, hands-on, at the pace your body can actually take." cta="Explore 1:1" />
+          <OfferCard href="couples" caption="photo: two hands meeting on skin" alt="Two hands meeting on skin" label={`couples · taster from ${tasterFrom(couples)}`} title="Couples" line="A little sniff in four hours, the whole first journey in ten. In Lisbon or I come to you." cta="Explore couples work" />
           <OfferCard href="events/erotic-ritual-art" tone="ink" caption="photo: performers in low light, bodies in motion" alt="Performers moving in low light" label="monthly · lisbon" title="Erotic Ritual Art" line="Performance art, without words. You play the director, we play it out. You just get to watch (and feel things)." cta="About Erotic Ritual Art" />
         </div>
       </div>

@@ -6,7 +6,8 @@ This repository is the website for Marry Mae (marrymae.com): in-person, embodied
 
 1. Read `brand/BRAND.md`. It holds the brand rules for the site: colours, type, components, page plan, words and legal flags.
 2. Use only the values in `brand/tokens.css`. Do not invent colours, fonts, sizes or rounded corners.
-3. Match the look of `brand/reference/homepage.html` and `brand/reference/couples.html`.
+3. Match the look of `brand/reference/homepage.html` and `brand/reference/couples.html`. When a reference page and BRAND.md disagree, BRAND.md wins.
+4. Copy comes from `content/` and is used word for word. Photos in `public/photos/` arrive finished: never crop, recolour, filter or apply duotone to them.
 
 ## How Marry works
 

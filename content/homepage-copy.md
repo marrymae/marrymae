@@ -3,7 +3,7 @@
 Current. Updated 23 October: the flatness first, then the journeys. Speaks to you throughout. Text is justified on desktop (with hyphenation) and left-aligned on phone.
 
 
-## 1. Hero (red)
+## 1. Hero (black, full-bleed photo)
 
 Label: lisbon · erotic education · 1:1 · couples
 
@@ -13,7 +13,7 @@ I'm Marry. I want you to know your bed has a door you've never opened. Alone or 
 
 Buttons: Come alone (to 1:1) · Come together (to Couples) · Come watch (to Erotic Ritual Art)
 
-Photo: in a flesh-pink Polaroid frame, slightly tilted. Shot: two hands meeting on skin.
+Photo: full-bleed behind the whole hero, in natural colour with a black background: the still life of a chair, a laid table and a dessert. All the hero text sits on the black space top left: label in light grey, headline white with the italic in bright red, the line in white, Come alone solid red, the other two buttons white outline.
 
 
 ## 2. The idea (white)
@@ -29,6 +29,8 @@ Then life settles. And somewhere along the way, your sex life settles too. Same 
 Single? You know this one from the inside. You're in your head, a little bit performing, low on confidence, low on ideas. Where's your authentic sex appeal, baby? Where's your body in all this? Where's the juice?
 
 You're stuck in a boring pattern that no longer turns you on. I call it the flatness and it's what I see most, by far.
+
+Layout note: the paragraph above sits in its own flesh-pink block, as a pull quote. The rest of the section stays white.
 
 So people reach for more. More intensity. Opening relationships. The next kink party. Fun, sometimes. And then the flatness comes back, because it was never about needing more.
 

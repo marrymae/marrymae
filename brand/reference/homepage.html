@@ -4,135 +4,195 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marry Mae — reference homepage</title>
-<!-- REFERENCE ONLY: shows the approved look of each homepage section. Copy is sample copy from the brand positioning; final copy comes from the Marry Mae Project. -->
+<!-- REFERENCE ONLY (kit version 8 December 2026): shows the approved look of each homepage section.
+     Copy here is shortened; the real copy is content/homepage-copy.md, used word for word.
+     When this page and brand/BRAND.md disagree, BRAND.md wins. -->
 <link rel="stylesheet" href="../tokens.css">
 <style>
-  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-5) 0; border-bottom: var(--border-strong) solid var(--ink); }
-  .wordmark { font-family: var(--font-display); font-size: 1.75rem; line-height: 1; text-decoration: none; color: var(--ink); }
-  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: center; font-weight: 700; font-size: 1rem; }
-  .nav ul a { text-decoration: none; }
-  .hero { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-7); align-items: end; padding: var(--space-8) 0; }
-  .hero__text { display: flex; flex-direction: column; gap: var(--space-5); }
-  .photo { background: var(--flesh); color: var(--ink); min-height: 520px; display: flex; align-items: flex-end; justify-content: center; padding: var(--space-5); font-family: var(--font-mono); font-size: 0.8125rem; text-align: center; }
-  .method-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-5); margin-bottom: var(--space-6); }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--border-strong) solid var(--blood-bright); }
-  .steps li { padding: var(--space-5) var(--space-5) 0 0; display: flex; flex-direction: column; gap: var(--space-3); }
-  .steps .label { color: var(--blood-bright); }
-  .steps .line { color: var(--paper-soft); font-size: 1rem; line-height: 1.5; }
-  .split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-7); }
-  .split p { margin: 0 0 var(--space-4); font-size: 1.125rem; font-weight: 500; }
-  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-5); }
-  .quote { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-7); align-items: center; }
-  .quote .photo { background: var(--ink); color: var(--flesh); min-height: 380px; }
+  .hero { position: relative; min-height: 88vh; background: #080808; color: var(--paper); overflow: hidden; }
+  /* the photo sits on the right, so the text always lands on the black space and never on the chair */
+  .hero picture { position: absolute; top: 0; bottom: 0; right: 0; width: min(65%, 1100px); }
+  .hero picture img { width: 100%; height: 100%; object-fit: contain; object-position: right bottom; display: block; }
+  .hero__inner { position: relative; z-index: 1; }
+  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-5) 0; border-bottom: var(--border-strong) solid var(--paper); }
+  .wordmark { font-family: var(--font-display); font-size: 1.75rem; line-height: 1; text-decoration: none; color: var(--paper); }
+  .wordmark em { color: var(--blood-bright); }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: center; font-weight: 700; }
+  .nav ul a { text-decoration: none; color: var(--paper); }
+  .nav .btn--solid { background: var(--blood); border-color: var(--blood); color: var(--paper); }
+  .hero__text { max-width: 620px; padding: var(--space-8) 0 var(--space-9); display: flex; flex-direction: column; gap: var(--space-5); }
+  .hero .label { color: var(--paper-soft); }
+  .hero h1 { color: var(--paper); }
+  .hero h1 em { color: var(--blood-bright); }
+  .hero p { margin: 0; max-width: var(--text-width); }
+  .hero .btn-pair { gap: var(--space-3); }
+  .hero .btn--solid { background: var(--blood); border-color: var(--blood); color: var(--paper); }
+  .hero .btn--outline { color: var(--paper); border-color: var(--paper); }
+  .story { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-7); }
+  .story h2 { position: sticky; top: var(--space-6); align-self: start; }
+  .story p { margin: 0 0 var(--space-4); max-width: var(--text-width); text-align: justify; hyphens: auto; }
+  .pullquote { background: var(--flesh); color: var(--ink); padding: var(--space-6); margin: var(--space-6) 0; font-size: var(--size-body-l); font-weight: 500; max-width: var(--text-width); }
+  .band { min-height: 360px; background: var(--mist); display: flex; align-items: flex-end; padding: var(--space-5); font-family: var(--font-mono); font-size: 0.8125rem; }
+  .timeline { list-style: none; margin: var(--space-6) 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--border-strong) solid var(--paper); }
+  .timeline li { padding: var(--space-5) var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); position: relative; }
+  .timeline li::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; background: var(--paper); }
+  .timeline li:nth-child(1) { background: var(--paper); color: var(--ink); }
+  .timeline li:nth-child(2) { background: var(--flesh); color: var(--ink); }
+  .timeline li:nth-child(3) { background: var(--ink); color: var(--paper); outline: var(--border-strong) solid var(--paper); outline-offset: -2px; }
+  .timeline li:nth-child(4) { background: var(--blood); color: var(--paper); }
+  .bracket { margin-left: 25%; width: 50%; border: var(--border-strong) solid var(--paper); border-top: 0; height: 14px; }
+  .bracket + .label { margin-left: 25%; display: block; margin-top: var(--space-2); }
+  .journeys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-7); }
+  .journeys p { margin: 0; max-width: var(--text-width); text-align: justify; hyphens: auto; }
+  .journeys strong { font-family: var(--font-display); font-weight: 400; font-size: 1.375rem; }
+  .proof { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-7); align-items: start; }
+  .polaroid { background: var(--flesh); padding: 18px 18px 64px; transform: rotate(-2deg); }
+  .polaroid div { aspect-ratio: 4 / 5; background: var(--mist); display: flex; align-items: flex-end; padding: var(--space-4); font-family: var(--font-mono); font-size: 0.8125rem; filter: grayscale(1); }
+  .proof p { margin: 0 0 var(--space-4); max-width: var(--text-width); text-align: justify; hyphens: auto; }
   .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-6); }
-  .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); border-top: var(--border-hairline) solid var(--ink-soft); margin-top: var(--space-7); padding-top: var(--space-5); font-size: var(--size-body-s); color: var(--paper-soft); }
-  .footer-bottom a { color: var(--paper-soft); margin-left: var(--space-5); }
+  /* below 1100px the hero stacks: text on the black first, the photo below it */
+  @media (max-width: 1100px) {
+    .hero { min-height: auto; display: flex; flex-direction: column; }
+    .hero__inner { order: 1; }
+    .hero__text { padding-bottom: var(--space-6); }
+    .hero picture { order: 2; position: relative; display: block; width: 100%; height: auto; }
+    .hero picture img { height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center bottom; }
+  }
   @media (max-width: 700px) {
-    .hero, .split, .quote { grid-template-columns: 1fr; }
-    .photo { min-height: 300px; }
-    .steps { grid-template-columns: 1fr; }
-    .steps li { flex-direction: row; align-items: baseline; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: var(--border-hairline) solid var(--ink-soft); }
-    .steps .line { display: none; }
-    .cards { grid-template-columns: 1fr; }
+    .story, .proof, .journeys { grid-template-columns: 1fr; }
+    .story h2 { position: static; }
+    .story p, .journeys p, .proof p { text-align: left; hyphens: manual; }
+    .timeline { grid-template-columns: 1fr; border-top: 0; border-left: var(--border-strong) solid var(--paper); }
+    .bracket, .bracket + .label { margin-left: 0; width: auto; }
     .nav ul li:not(:last-child) { display: none; }
   }
 </style>
 </head>
 <body>
 
-<header class="on-blood">
-  <div class="container">
+<!-- 1. HERO: black, full-bleed still life, all text on the black space top left -->
+<header class="hero">
+  <picture>
+    <source media="(max-width: 1100px)" srcset="../photos/hero-phone.jpg">
+    <img src="../photos/hero-desktop.jpg" alt="An empty chair at a laid table with a dessert waiting, in low light.">
+  </picture>
+  <div class="container hero__inner">
     <nav class="nav" aria-label="Main">
       <a class="wordmark" href="/">Marry <em>Mae</em></a>
       <ul>
-        <li><a href="/method">The method</a></li>
+        <li><a href="/whats-possible-here">What's possible here</a></li>
         <li><a href="/1-1">1:1</a></li>
         <li><a href="/couples">Couples</a></li>
-        <li><a href="/ritual-theatre">Ritual Theatre</a></li>
+        <li><a href="/events">Events</a></li>
         <li><a href="/library">Library</a></li>
-        <li><a class="btn btn--solid" href="/start">Start here</a></li>
+        <li><a class="btn btn--solid" href="/start">Book a call</a></li>
       </ul>
     </nav>
-    <div class="hero">
-      <div class="hero__text">
-        <span class="label">singles · couples · lisbon</span>
-        <h1 class="display-xl">Eroticism that lasts, <em>because it's real.</em></h1>
-        <p class="body-l" style="margin:0">I guide singles and couples to connect heart and sex, in person and in the body, so your intimacy becomes real and your eroticism lasts.</p>
-        <div class="btn-pair">
-          <a class="btn btn--solid" href="/1-1">Work with me 1:1</a>
-          <a class="btn btn--outline" href="/couples">Come as a couple</a>
-        </div>
+    <div class="hero__text">
+      <span class="label">lisbon · erotic education · 1:1 · couples</span>
+      <h1 class="display-xl">Eroticism that lasts, <em>because it's real.</em></h1>
+      <p class="body-l">I'm Marry. I want you to know your bed has a door you've never opened. Alone or with a partner, I guide you into the erotic world that's been hiding inside the life you already have. Slow enough to stay in your body, real enough to be seen and a little unruly.</p>
+      <div class="btn-pair">
+        <a class="btn btn--solid" href="/1-1">Come alone</a>
+        <a class="btn btn--outline" href="/couples">Come together</a>
+        <a class="btn btn--outline" href="/events/erotic-ritual-art">Come watch</a>
       </div>
-      <div class="photo" role="img" aria-label="Photo to come: two bodies close, duotone">photo: duotone, black on flesh pink, two bodies close</div>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="on-ink section" aria-labelledby="method-title">
-    <div class="container">
-      <div class="method-head">
-        <h2 id="method-title" class="display-m">Connecting <em>heart and sex</em></h2>
-        <a class="link-arrow" href="/method">How the method works</a>
+  <!-- 2. THE IDEA: white, with one pink pull-quote block -->
+  <section class="on-paper section">
+    <div class="container story">
+      <h2 class="display-m">You want passionate, mind-blowing, leaves-you-a-little-altered intimate life and sex. <em>Who doesn't?</em></h2>
+      <div>
+        <p>Here's what usually happens instead.</p>
+        <p>In the beginning, it's easy. The butterfly phase carries you… (full story in content/homepage-copy.md)</p>
+        <div class="pullquote">You're stuck in a boring pattern that no longer turns you on. I call it the flatness and it's what I see most, by far.</div>
+        <p>What changes it is depth and aligned inspiration… The tiny realm of your sheets, turned into your very own Narnia. You may never want to leave.</p>
       </div>
-      <ol class="steps">
-        <li><span class="label">01</span><span class="display-s">Slow</span><span class="line">Make space for the body to arrive.</span></li>
-        <li><span class="label">02</span><span class="display-s">Feel</span><span class="line">Notice what is really there.</span></li>
-        <li><span class="label">03</span><span class="display-s">Speak</span><span class="line">Say what is on your heart.</span></li>
-        <li><span class="label">04</span><span class="display-s">Meet</span><span class="line">Be seen while being real.</span></li>
-        <li><span class="label">05</span><span class="display-s">Flow</span><span class="line">Let the erotic current move.</span></li>
+    </div>
+  </section>
+
+  <!-- 3. IMAGE BAND -->
+  <div class="band" role="img" aria-label="Photo to come">photo to come: skin, hands, slow light</div>
+
+  <!-- 4. THE JOURNEYS: black, timeline first. ON HOLD: shows the October offer; new copy comes for the 1:1 initiation, couples coaching and the threesome. Shown here for the look only. -->
+  <section class="on-ink section">
+    <div class="container">
+      <span class="label">the journeys</span>
+      <h2 class="display-m">Where this can <em>take you.</em></h2>
+      <ol class="timeline">
+        <li><span class="label">4h</span><span class="display-s">a little sniff</span></li>
+        <li><span class="label">10h · credited if you continue</span><span class="display-s">Connecting heart and sex</span></li>
+        <li><span class="label">20h</span><span class="display-s">Erotic craft</span></li>
+        <li><span class="label">10 or 20h</span><span class="display-s">The deep end</span></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="on-paper section--quiet">
-    <div class="container split">
-      <h2 class="display-m">Most of us keep heart and sex in <em>separate rooms.</em></h2>
-      <div>
-        <p>Sex gets rushed, routine or performed. Feelings stay on another track. Something in you knows there is more.</p>
-        <p>I teach you to slow down, say what is true and let a real erotic current move, then how to keep it alive for years.</p>
+      <div class="bracket"></div><span class="label">the whole way · 30h</span>
+      <div class="journeys">
+        <p><strong>Connecting heart and sex · 10h.</strong> The groundwork. Six steps through the heart into the sex: Slow · Feel · Speak · Meet · Flow · Tend…</p>
+        <p><strong>The deep end · 10 or 20h.</strong> Power and the Feral. Ritual and the Mystery. Where I'm in it with you.</p>
+      </div>
+      <div class="btn-pair" style="margin-top:var(--space-7);gap:var(--space-3)">
+        <a class="btn btn--solid" href="/1-1">For you alone</a>
+        <a class="btn btn--outline" href="/couples">For the two of you</a>
+        <a class="btn btn--outline" href="/whats-possible-here">See what's possible here</a>
       </div>
     </div>
   </section>
 
-  <section class="on-paper" style="padding-bottom: var(--space-9)">
+  <!-- 5. PROOF: white, the only Polaroid on the page -->
+  <section class="on-paper section">
+    <div class="container proof">
+      <div class="polaroid"><div>photo to come: Marry laughing, unposed (black and white)</div></div>
+      <div>
+        <span class="label">your guide</span>
+        <h2 class="display-m">2,000 people taught me this: <em>vulnerability is a turn on.</em></h2>
+        <p>I've been in a lot of rooms… (full text in content/homepage-copy.md)</p>
+        <div class="btn-pair" style="gap:var(--space-4);align-items:center">
+          <a class="btn btn--solid" href="/start">Book a call</a>
+          <a class="link-arrow" href="/about">Meet Marry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. UPCOMING EVENTS: black -->
+  <section class="on-ink section">
     <div class="container">
-      <span class="label">ways to work with me</span>
-      <div class="cards">
-        <a class="card" href="/1-1"><div class="card__media" style="background:var(--blood);color:var(--paper)">photo: one body, slow light</div><div class="card__body"><span class="label">1:1 · from 8 hours · from €890</span><span class="display-s">1:1</span><span>Deep, in-person erotic education for you alone, in my space in Lisbon.</span><span class="link-arrow">Explore 1:1</span></div></a>
-        <a class="card" href="/couples"><div class="card__media" style="background:var(--flesh)">photo: two hands, close</div><div class="card__body"><span class="label">couples · first session €590</span><span class="display-s">Couples</span><span>Learn to reach each other again. In Lisbon, or I come to you.</span><span class="link-arrow">Explore couples work</span></div></a>
-        <a class="card" href="/ritual-theatre"><div class="card__media" style="background:var(--ink);color:var(--paper)">photo: performers in low light</div><div class="card__body"><span class="label">monthly · lisbon</span><span class="display-s">Ritual Theatre</span><span>Erotic ritual art without words. You write the prompts; we play them out.</span><span class="link-arrow">See the next show</span></div></a>
-      </div>
+      <span class="label">events · lisbon</span>
+      <h2 class="display-m">Upcoming events to <em>experience.</em></h2>
     </div>
   </section>
 
-  <section class="on-flesh section--quiet">
-    <div class="container quote">
-      <div class="photo" role="img" aria-label="Photo to come: Marry laughing">photo: Marry, mid-laugh, unposed</div>
-      <div>
-        <p class="display-l">Nobody <em>performs</em> in my spaces.</p>
-        <p class="body-l">Permission to be soft. Permission to be wild. Bring all of you, the tender and the bold, and we start from what is real.</p>
-        <a class="link-arrow" href="/about">Meet Marry</a>
-      </div>
+  <!-- 7. THE BEDSIDE LETTER: blood -->
+  <section class="on-blood section">
+    <div class="container">
+      <span class="label">the bedside letter</span>
+      <h2 class="display-m">The stuff I <em>don't post.</em></h2>
+    </div>
+  </section>
+
+  <!-- 8. SPEAKING: white -->
+  <section class="on-paper section">
+    <div class="container">
+      <span class="label">speaking and teaching</span>
+      <h2 class="display-m">Invite me to <em>your stage.</em></h2>
     </div>
   </section>
 </main>
 
 <footer class="on-ink section">
-  <div class="container">
-    <div class="footer-top">
-      <a class="wordmark" href="/" style="color:var(--paper);font-size:4.5rem">Marry <em>Mae</em></a>
-      <div class="label" style="display:flex;flex-direction:column;gap:var(--space-2)">
-        <a href="mailto:hi@marrymae.com">hi@marrymae.com</a>
-        <a href="https://instagram.com/marrymae">@marrymae</a>
-        <span>lisbon</span>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>Eroticism that lasts, because it's real.</span>
-      <span><a href="/faq">FAQ</a><a href="/about">About</a><a href="/privacy">Privacy</a></span>
+  <div class="container footer-top">
+    <a class="wordmark" href="/" style="font-size:4.5rem">Marry <em>Mae</em></a>
+    <div class="label" style="display:flex;flex-direction:column;gap:var(--space-2)">
+      <a href="mailto:hi@marrymae.com" style="color:inherit">hi@marrymae.com</a>
+      <span>@marrymae</span>
+      <span>lisbon</span>
     </div>
   </div>
+  <div class="container" style="margin-top:var(--space-7);color:var(--paper-soft)">Eroticism that lasts, because it's real.</div>
 </footer>
 
 </body>

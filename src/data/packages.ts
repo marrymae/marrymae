@@ -1,68 +1,61 @@
-// Every price on the site lives here. Change a number once and every page follows.
-// Prices are the final amount the client pays (no tax wording until confirmed).
+// Every price on the site lives here (the offer settled on 4 December 2026, brand/BRAND.md).
+// Change a number once and every page that shows it follows.
+// Prices are all-inclusive and the final amount the client pays (no tax wording until confirmed).
+// Two columns wherever prices show: Lisbon, and Berlin, London, Paris (the Lisbon price plus Marry's travel and the room).
 
-export interface Package {
-  hours: number;
-  price: number;
-  /** Most instalments allowed, with no surcharge. */
-  instalments: number;
-  recommended?: boolean;
+export interface Price {
+  /** Price in Lisbon, in euros. */
+  lisbon: number;
+  /** Price in Berlin, London or Paris, in euros. null = "by arrangement". */
+  abroad: number | null;
 }
 
-export type Ladder = {
-  sniff: Package;
-  heartAndSex: Package;
-  wholeWay: Package;
-  craft: Package;
-  deepEndOnePath: Package;
-  deepEndBothPaths: Package;
+/** Column headings for every price table. */
+export const places = { lisbon: 'Lisbon', abroad: 'Berlin, London, Paris' };
+
+export const oneToOne = {
+  /** 3 hours, credited in full if they continue within 14 days; abroad it is an online start. */
+  firstSession: { hours: 3, lisbon: 390, abroad: 390 },
+  /** 30 hours: ten 3-hour sessions in Lisbon, or four days in person plus online calls. Includes the online library. */
+  initiation: { hours: 30, lisbon: 3600, abroad: 4900 },
+  /** Only after the initiation's Closing and a gap of a few weeks. */
+  deepEndOnePath: { hours: 12, lisbon: 1800, abroad: 2700 },
+  deepEndBothPaths: { hours: 24, lisbon: 3400, abroad: 4700 },
+  /** Per 3-hour session; abroad by arrangement. */
+  extension: { hours: 3, lisbon: 450, abroad: null },
 };
 
-/** Tier, package and path names, used everywhere. */
-export const names = {
-  sniff: 'a little sniff',
-  heartAndSex: 'Connecting heart and sex', // journey one
-  craft: 'Erotic craft', // journey two: 20 more hours, on top of journey one
-  wholeWay: 'The whole way', // journey one + Erotic craft together
-  deepEnd: 'The deep end', // advanced tier, in Marry's space in Lisbon only
-  paths: ['Power and the Feral', 'Ritual and the Mystery'],
+export const couplesCoaching = {
+  /** 3 hours, credited in full if they continue within 14 days; abroad only when Marry is there anyway. */
+  oneOff: { hours: 3, lisbon: 450, abroad: 600 },
+  /** Five sessions in Lisbon / the weekend abroad. */
+  fiveSessions: { hours: 15, lisbon: 2000, abroad: 2900 },
+  /** Ten sessions in Lisbon / four days abroad. Includes the online library. */
+  tenSessions: { hours: 30, lisbon: 3750, abroad: 5000 },
 };
 
-/** If they continue within this many days, the sniff counts towards Connecting heart and sex or The whole way. */
-export const tasterCreditDays = 14;
+/** Couples; Marry joins as the third. */
+export const threesome = {
+  /** 6 hours of contact, hotel included. Paid in full when booking. */
+  oneOff: { contactHours: 6, lisbon: 1500, abroad: 1800 },
+  /** 13 hours of contact, two hotel stays. */
+  journey: { contactHours: 13, lisbon: 2900, abroad: 3400 },
+};
+
+/** If they continue within this many days, a first session or one-off counts in full. */
+export const creditDays = 14;
+
 /** Instalments never carry a surcharge. */
-export const instalmentSurcharge = 0;
-
-// Instalments: two for 4 hours, three for 10 hours, up to six for 20 and 30 hours.
-export const couples: Ladder = {
-  sniff: { hours: 4, price: 590, instalments: 2 },
-  heartAndSex: { hours: 10, price: 1190, instalments: 3 },
-  wholeWay: { hours: 30, price: 2950, instalments: 6, recommended: true },
-  craft: { hours: 20, price: 1950, instalments: 6 }, // only after Connecting heart and sex
-  deepEndOnePath: { hours: 10, price: 1590, instalments: 3 },
-  deepEndBothPaths: { hours: 20, price: 2550, instalments: 6 },
+export const instalments = {
+  /** Anything 20 hours or more. */
+  twentyHoursOrMore: 6,
+  /** Five sessions. */
+  fiveSessions: 3,
+  /** The threesome one-off is paid in full when booking. */
+  threesomeOneOff: 1,
 };
 
-export const oneToOne: Ladder = {
-  sniff: { hours: 4, price: 490, instalments: 2 },
-  heartAndSex: { hours: 10, price: 1050, instalments: 3 },
-  wholeWay: { hours: 30, price: 2650, instalments: 6, recommended: true },
-  craft: { hours: 20, price: 1750, instalments: 6 }, // only after Connecting heart and sex
-  deepEndOnePath: { hours: 10, price: 1450, instalments: 3 },
-  deepEndBothPaths: { hours: 20, price: 2350, instalments: 6 },
-};
+export const deepEndPaths = ['Power and the Feral', 'Ritual and the Mystery'];
 
 export const euro = (n: number) =>
   new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
-
-/** The taster price, e.g. "€490". */
-export const tasterFrom = (ladder: Ladder) => euro(ladder.sniff.price);
-
-// 1:1 initiation (approved 4 December 2026, content/1-1-page-copy.md). Used by the 1:1 page.
-// The 1:1 ladder above is still what What's possible here and the homepage show until they are updated.
-export const initiation = {
-  firstSession: { hours: 3, lisbon: 390, yourCity: 390 },
-  initiation: { hours: 30, lisbon: 3600, yourCity: 4900 },
-  creditDays: 14,
-  instalments: 6,
-};

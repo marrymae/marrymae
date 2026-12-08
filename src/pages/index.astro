@@ -3,22 +3,27 @@
 // Top to bottom: hero · the idea · image band · the journeys · proof · upcoming · the bedside letter · speaking.
 import Layout from '../layouts/Layout.astro';
 import PhotoSlot from '../components/PhotoSlot.astro';
-import Polaroid from '../components/Polaroid.astro';
 import Timeline from '../components/Timeline.astro';
 import Proof from '../components/Proof.astro';
 import EventList from '../components/EventList.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { url } from '../lib/url';
-import { couples as c, names } from '../data/packages';
+import { couples as c, names } from '../data/october-offer';
 ---
 
 <Layout
   title="Marry Mae · Erotic education in Lisbon · 1:1 and couples"
   description="In-person erotic education in Lisbon, alone or with a partner. Connect heart and sex: slow enough to stay in your body, real enough to be seen and a little unruly."
-  ground="blood"
+  ground="ink"
   justify
 >
-  <!-- 1 · Hero -->
+  <!-- 1 · Hero: black, the still life full-bleed behind the menu and the text.
+       Above 1100px the photo fills the right 65% (contain, bottom right) on #080808, so the text always lands on black.
+       Below 1100px the hero stacks: text on black, then the photo cropped 3:2 to the chair and the table. -->
+  <picture class="hero-still" slot="hero">
+    <source media="(max-width: 1100px)" srcset={url('photos/hero-phone.jpg')} />
+    <img src={url('photos/hero-desktop.jpg')} alt="An empty chair at a laid table with a dessert waiting, in low light." fetchpriority="high" decoding="async" />
+  </picture>
   <div class="hero hero--home" slot="hero">
     <div class="hero__text">
       <span class="label hero__label" data-type>lisbon · erotic education · 1:1 · couples</span>
@@ -32,7 +37,6 @@ import { couples as c, names } from '../data/packages';
         <a class="btn btn--outline" href={url('events/erotic-ritual-art')} data-magnetic>Come watch</a>
       </div>
     </div>
-    <Polaroid src="photos/hero-dessert.jpg" caption="photo: a silver coupe of cream on a white tablecloth" alt="A silver coupe of whipped cream and a spoon on a white tablecloth beside a carved chair against a pink wall" tone="original" eager class="polaroid--hero" />
   </div>
 
   <!-- 2 · The idea -->
@@ -44,7 +48,7 @@ import { couples as c, names } from '../data/packages';
         <p>In the beginning, it's easy. The butterfly phase carries you. You can't keep your hands off each other and everything feels new and exciting because it is. It might not even feel like your absolute fuckyes but you’re willing to look past that because… well, the butterflies.</p>
         <p>Then life settles. And somewhere along the way, your sex life settles too. Same order, same moves, same outcome. It's a little bit beige and you don’t quite know what to do about it.</p>
         <p>Single? You know this one from the inside. You're in your head, a little bit performing, low on confidence, low on ideas. Where's your authentic sex appeal, baby? Where's your body in all this? Where's the juice?</p>
-        <p>You're stuck in a boring pattern that no longer turns you on. I call it the flatness and it's what I see most, by far.</p>
+        <p class="pullquote">You're stuck in a boring pattern that no longer turns you on. I call it the flatness and it's what I see most, by far.</p>
         <p>So people reach for more. More intensity. Opening relationships. The next kink party. Fun, sometimes. And then the flatness comes back, because it was never about needing more.</p>
         <p>What changes it is depth and aligned inspiration. Discovering that the small world you already have can hold a whole universe of eroticism. Same bed, same body, maybe even the same person you’re with and suddenly there's a door at the back you've never opened. The tiny realm of your sheets, turned into your very own Narnia. You may never want to leave.</p>
         <p>And it doesn't stay in the bedroom. It becomes a current that's alive in how you move, eat, flirt, look at people and live out your purpose.</p>
@@ -56,7 +60,7 @@ import { couples as c, names } from '../data/packages';
 
   <!-- Image band -->
   <div class="band">
-    <PhotoSlot caption="photo: skin, hands, slow light" alt="Skin and hands in slow light" tone="flesh" class="photo--band" />
+    <PhotoSlot caption="photo: skin, hands, slow light" alt="Skin and hands in slow light" class="photo--band" />
   </div>
 
   <!-- 3 · The journeys -->

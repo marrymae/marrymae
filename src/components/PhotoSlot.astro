@@ -1,12 +1,9 @@
 ---
-// One photo slot for the whole site. Give it a photo later (put the file in public/photos/ and pass src="photos/name.jpg")
-// and CSS turns it into the brand look:
-//   tone="blood" → duotone, black on blood red
-//   tone="flesh" → duotone, black on flesh pink
-//   tone="ink"   → black and white
-//   tone="original" → the photo's own colours, no filter (only where Marry asks for it)
-// Until a photo exists, the slot shows a solid block in that tone with a short mono caption describing the shot.
-// Shoot list and style: brand/BRAND.md, "Images".
+// One photo slot for the whole site. Put the photo in public/photos/ and pass src="photos/name.jpg".
+// Photos arrive finished and are shown exactly as they are: never cropped in the file, recoloured, filtered or duotoned.
+//   tone="original" (default) → the photo's own colours
+//   tone="ink"                → a black-and-white photo (it arrives in black and white; CSS adds no filter)
+// Until a photo exists, the slot shows a plain block with a short mono caption naming the shot from the shoot list.
 import { url } from '../lib/url';
 
 interface Props {
@@ -14,22 +11,22 @@ interface Props {
   alt: string;
   /** Short mono caption shown until the photo exists, e.g. "photo: two hands meeting on skin". */
   caption: string;
-  tone?: 'flesh' | 'blood' | 'ink' | 'original';
+  tone?: 'original' | 'ink';
   /** Path inside public/, e.g. "photos/hero.jpg". */
   src?: string;
   /** Above the fold: load straight away. Everything else lazy-loads. */
   eager?: boolean;
   class?: string;
 }
-const { alt, caption, tone = 'flesh', src, eager = false, class: className = '' } = Astro.props;
+const { alt, caption, tone = 'original', src, eager = false, class: className = '' } = Astro.props;
 ---
 
 {src ? (
-  <figure class={`photo photo--${tone} photo--filled ${className}`} data-wipe>
+  <figure class={`photo photo--filled photo--${tone} ${className}`} data-wipe>
     <img src={url(src)} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
   </figure>
 ) : (
-  <div class={`photo photo--${tone} ${className}`} role="img" aria-label={alt} data-wipe>
+  <div class={`photo photo--placeholder ${className}`} role="img" aria-label={alt} data-wipe>
     <span class="photo__caption" data-parallax aria-hidden="true">{caption}</span>
   </div>
 )}

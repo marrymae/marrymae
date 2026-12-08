@@ -8,7 +8,7 @@ import BookingSteps from '../components/BookingSteps.astro';
 import Accordion from '../components/Accordion.astro';
 import Doors from '../components/Doors.astro';
 import { url } from '../lib/url';
-import { couples as c, euro, names, tasterCreditDays } from '../data/packages';
+import { couples as c, euro, names, tasterCreditDays } from '../data/october-offer';
 
 const packages = [
   {
@@ -83,7 +83,7 @@ const questions = [
     label="couples · in person · lisbon or at your place"
     headline="Come <em>together.</em>"
     intro="Erotic education for couples who want more than the version of sex they've been running on. In person, in the body and a lot hotter than you'd expect from anything with the word education in it."
-    photo={{ caption: 'photo: a couple, foreheads touching · duotone', alt: 'A couple with their foreheads touching in black and blood red', tone: 'blood' }}
+    photo={{ caption: 'photo: a couple, foreheads touching', alt: 'A couple with their foreheads touching' }}
   >
     <div class="btn-pair" data-reveal>
       <a class="btn btn--solid" href={url('start')} data-magnetic>Start with the intake form →</a>
@@ -170,7 +170,6 @@ const questions = [
   </section>
 
   <!-- 7 · The deep end -->
-  <Fragment set:html="<!-- LEGAL REVIEW: scope change -->" />
   <section class="on-ink section--quiet" aria-labelledby="deep-title">
     <div class="container">
       <div class="split">
@@ -189,7 +188,6 @@ const questions = [
       </div>
     </div>
   </section>
-  <Fragment set:html="<!-- /LEGAL REVIEW: scope change -->" />
 
   <!-- 8 · Where -->
   <section class="on-flesh section--quiet" aria-labelledby="space-title">

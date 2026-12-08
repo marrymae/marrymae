@@ -1,11 +1,11 @@
 ---
 // LEGAL REVIEW: hands-on offer page. Final wording is checked by a lawyer before launch.
-// Copy: content/1-1-page-copy.md, word for word. Prices come from src/data/packages.ts (initiation).
+// Copy: content/website-copy.md, "1:1", word for word. Prices come from src/data/packages.ts (oneToOne).
 import Layout from '../layouts/Layout.astro';
 import BleedPhoto from '../components/BleedPhoto.astro';
 import Accordion from '../components/Accordion.astro';
 import { url } from '../lib/url';
-import { initiation as ini, euro } from '../data/packages';
+import { oneToOne as o, places, creditDays, euro } from '../data/packages';
 
 const groups = [
   {
@@ -269,23 +269,23 @@ const questions = [
       <div class="pricegrid" role="table" aria-label="Prices" data-reveal>
         <div class="pricegrid__row pricegrid__row--head" role="row">
           <span role="columnheader" class="pricegrid__name"></span>
-          <span role="columnheader" class="pricegrid__col">In Lisbon</span>
-          <span role="columnheader" class="pricegrid__col">In your city</span>
+          <span role="columnheader" class="pricegrid__col">{places.lisbon}</span>
+          <span role="columnheader" class="pricegrid__col">{places.abroad}</span>
         </div>
         <div class="pricegrid__row" role="row">
-          <span role="rowheader" class="pricegrid__name display-s">First session ({ini.firstSession.hours} hours)</span>
-          <span role="cell" class="pricegrid__cell"><span class="price">{euro(ini.firstSession.lisbon)}</span></span>
-          <span role="cell" class="pricegrid__cell"><span class="price">{euro(ini.firstSession.yourCity)}</span><span class="body-s">(online start)</span></span>
+          <span role="rowheader" class="pricegrid__name display-s">First session ({o.firstSession.hours} hours)</span>
+          <span role="cell" class="pricegrid__cell"><span class="price">{euro(o.firstSession.lisbon)}</span></span>
+          <span role="cell" class="pricegrid__cell"><span class="price">{euro(o.firstSession.abroad)}</span><span class="body-s">(online start)</span></span>
         </div>
         <div class="pricegrid__row" role="row">
-          <span role="rowheader" class="pricegrid__name display-s">The initiation ({ini.initiation.hours} hours)</span>
-          <span role="cell" class="pricegrid__cell"><span class="price">{euro(ini.initiation.lisbon)}</span></span>
-          <span role="cell" class="pricegrid__cell"><span class="price">{euro(ini.initiation.yourCity)}</span></span>
+          <span role="rowheader" class="pricegrid__name display-s">The initiation ({o.initiation.hours} hours)</span>
+          <span role="cell" class="pricegrid__cell"><span class="price">{euro(o.initiation.lisbon)}</span></span>
+          <span role="cell" class="pricegrid__cell"><span class="price">{euro(o.initiation.abroad)}</span></span>
         </div>
       </div>
       <ul class="price-notes" data-stagger>
         <li>Prices include everything: the room, my travel when I come to you, every call.</li>
-        <li>The first session is credited in full if you continue within {ini.creditDays} days.</li>
+        <li>The first session is credited in full if you continue within {creditDays} days.</li>
         <li>The initiation includes the online library.</li>
         <li>Pay in full, or in up to six instalments at no extra cost.</li>
       </ul>

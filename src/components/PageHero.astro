@@ -6,7 +6,7 @@ interface Props {
   /** Headline HTML with one <em> for the italic moment. */
   headline: string;
   intro?: string;
-  photo?: { caption: string; alt: string; tone?: 'flesh' | 'blood' | 'ink'; src?: string };
+  photo?: { caption: string; alt: string; tone?: 'original' | 'ink'; src?: string };
 }
 const { label, headline, intro, photo } = Astro.props;
 ---
